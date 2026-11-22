@@ -1,26 +1,328 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────────────────── Tokens (Style guide · 01 color / 02 type) ───────────────────────── */
+@theme {
+  --color-ink: #15151a;
+  --color-paper: #f6f5f1;
+  --color-blue: #3050ff;
+  --color-lime: #cbf542;
+  --color-tangerine: #ff6a2b;
+  --color-bubblegum: #ff9ed8;
+  --color-butter: #ffdb57;
+  --color-sky: #bfe3ff;
+  --color-mint: #bdf2da;
+  --color-lilac: #d9ccff;
+  --color-muted: #5a5a63;
+  --color-stone: #edece6;
+  --color-ghost: #c3c2bc;
+  --color-line: #d6d5cf;
+  --color-graphite: #34343c;
+  --color-fog: #b8b7b0;
+  --color-periwinkle: #dce2ff;
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-mono: var(--font-fragment), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+
+  /* Motion spec easing tokens */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Breakpoints: mobile < 768 · tablet 768–1199 · desktop ≥ 1200 */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 75rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+html {
+  background: var(--color-paper);
+  -webkit-text-size-adjust: 100%;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+}
+
+/* Custom cursor hides the native one on fine pointers only */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text !important;
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility bd {
+  border: 1.5px solid var(--color-ink);
+}
+@utility wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ───────────────────────── Keyframes ───────────────────────── */
+@keyframes marqueeL {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes spinR {
+  to { transform: rotate(-360deg); }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(var(--float, -18px)) rotate(calc(var(--r, 0deg) + 6deg)); }
+}
+@keyframes blob {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  33% { border-radius: 63% 37% 38% 62% / 58% 63% 37% 42%; }
+  66% { border-radius: 38% 62% 52% 48% / 36% 51% 49% 64%; }
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(48, 80, 255, 0.55); }
+  100% { box-shadow: 0 0 0 12px rgba(48, 80, 255, 0); }
+}
+@keyframes rise {
+  from { transform: translateY(110%) rotate(6deg); opacity: 0; }
+  to { transform: translateY(0) rotate(0); opacity: 1; }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--bounce, -22px)); }
+}
+@keyframes ring {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-10deg); }
+}
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@keyframes flipY {
+  0%, 40% { transform: rotateY(0); }
+  50%, 90% { transform: rotateY(180deg); }
+  100% { transform: rotateY(360deg); }
+}
+@keyframes squish {
+  0%, 100% { border-radius: 50%; transform: scale(1); }
+  50% { border-radius: 18px; transform: scale(0.8) rotate(45deg); }
+}
+@keyframes orbit {
+  to { transform: rotate(360deg) translateX(70px) rotate(-360deg); }
+}
+@keyframes pop {
+  0% { transform: scale(0.4) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(1.1) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(540deg); opacity: 0; }
+}
+
+/* ───────────────────────── Animation classes ───────────────────────── */
+.blob { animation: blob 9s ease-in-out infinite; }
+.spin { animation: spin 14s linear infinite; }
+.spin-fast { animation: spin 10s linear infinite; }
+.float { animation: floatY 6s ease-in-out infinite; }
+.float2 { animation: floatY 7.5s ease-in-out infinite; animation-delay: -2s; }
+.wiggle { animation: wiggle 3s ease-in-out infinite; }
+.caret { animation: blink 1s steps(1) infinite; }
+.dot-pulse { animation: pulse 1.6s ease-out infinite; }
+
+/* M01 · letter rise — paused while the preloader runs */
+.ltr {
+  display: inline-block;
+  animation: rise 0.9s var(--ease-out) both;
+}
+html.is-loading .ltr {
+  animation-play-state: paused;
+}
+.ltr-hover {
+  transition: transform 0.5s var(--ease-spring), color 0.3s;
+}
+.ltr-hover:hover {
+  transform: translateY(-0.12em) rotate(-6deg);
+}
+
+/* Spring "pill" hover (buttons, nav) */
+.pill {
+  transition: transform 0.35s var(--ease-spring), background-color 0.25s, color 0.25s;
+}
+@media (hover: hover) {
+  .pill:hover { transform: scale(1.06) rotate(-2deg); }
+}
+
+/* M05 card hover */
+.card {
+  transition: transform 0.6s var(--ease-out);
+}
+.card .shot {
+  transition: transform 0.8s var(--ease-out);
+}
+.card .arrow {
+  transition: transform 0.45s var(--ease-spring);
+}
+@media (hover: hover) {
+  .card:hover { transform: translateY(-8px) rotate(-0.6deg); }
+  .card:hover .shot { transform: scale(1.04) rotate(1deg); }
+  .card:hover .arrow { transform: rotate(-45deg) scale(1.1); }
+}
+
+/* Toolbox chips */
+.chip {
+  display: inline-flex;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+/* M09 / L03 · playground tiles play on hover, paused otherwise */
+.tile {
+  transition: transform 0.5s var(--ease-spring);
+}
+.tile .lbl {
+  transition: transform 0.4s var(--ease-out);
+}
+.tile .play,
+.tile .play * {
+  animation-play-state: paused !important;
+}
+.tile[data-playing="true"] .play,
+.tile[data-playing="true"] .play * {
+  animation-play-state: running !important;
+}
+@media (hover: hover) {
+  .tile:hover { transform: translateY(-6px) rotate(-1deg); }
+  .tile:hover .lbl { transform: translateY(-6px); }
+}
+
+/* Playground hero letters jump */
+.hl {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-spring), color 0.2s;
+}
+.hl:hover {
+  transform: translateY(-14px) rotate(-8deg);
+  color: var(--color-blue);
+}
+
+/* About · stickers snap straight on hover */
+.stk {
+  transition: scale 0.5s var(--ease-spring), rotate 0.5s var(--ease-spring);
+}
+@media (hover: hover) {
+  .stk:hover { scale: 1.12; rotate: 0deg !important; }
+}
+
+/* A04 · value cards flip */
+.flip { perspective: 1000px; }
+.flip .flip-in {
+  position: relative;
+  height: 100%;
+  transition: transform 0.8s var(--ease-in-out);
+  transform-style: preserve-3d;
+}
+.flip[data-flipped="true"] .flip-in { transform: rotateY(180deg); }
+@media (hover: hover) {
+  .flip:hover .flip-in { transform: rotateY(180deg); }
+}
+.flip .face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip .back { transform: rotateY(180deg); }
+
+/* K02 · form fields */
+.field {
+  transition: border-color 0.2s, box-shadow 0.3s;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-blue);
+  box-shadow: 4px 4px 0 var(--color-blue);
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.2s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+    scroll-behavior: auto !important;
+  }
+  .blob, .spin, .spin-fast, .float, .float2, .wiggle, .caret, .dot-pulse,
+  .marquee-track, .tile .play, .tile .play * {
+    animation: none !important;
+  }
+  .ltr { animation: none !important; opacity: 1; transform: none; }
 }

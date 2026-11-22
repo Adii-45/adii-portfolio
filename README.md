@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aditya — Design × Dev Portfolio
 
-## Getting Started
-
-First, run the development server:
+Built from the "Portfolio Design" canvas. Stack: Next.js 16 (App Router) · TypeScript · Tailwind v4 · Lenis · GSAP + ScrollTrigger · Motion.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Filling in your real data
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Everything shown on the site lives in `src/content/` — no copy is hardcoded in components.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| File | What's in it |
+| --- | --- |
+| `site.ts` | name, city, email (display + `mailto:`), CV link, socials, availability, stats, "currently" |
+| `projects.ts` | the 12 projects + case-study fields (overview, problem, goal, results, quote). Add `cover: "/covers/x.jpg"` to replace the illustrated placeholder with a real image |
+| `home.ts` | marquee words, services, process steps, toolbox chips |
+| `about.ts` | intro, skills, timeline, values, sticker-wall labels |
+| `playground.ts` | experiments, featured experiment, lab notes |
+| `contact.ts` | project types, budgets, FAQ |
 
-## Learn More
+Counters (`[N]` placeholders) start animating automatically once you put a real number in.
 
-To learn more about Next.js, take a look at the following resources:
+- Photo: replace the `[your photo]` blob in `src/components/home/AboutBento.tsx` and `src/components/about/AboutParts.tsx` with a `next/image`.
+- CV: drop `cv.pdf` into `public/` and set `cvHref: "/cv.pdf"` in `site.ts`.
+- Contact form: posts to `src/app/api/contact/route.ts`, which validates and logs. Plug in an email provider (Resend, Postmark…) where the `TODO` is.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Motion map (matches the Motion spec tags)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Tag | Where |
+| --- | --- |
+| M01 letter rise | `.ltr` in `globals.css`, `components/home/Hero.tsx` |
+| M02 floating stickers + parallax | `components/motion/Parallax.tsx` |
+| M03 velocity marquee | `components/motion/Marquee.tsx` |
+| M04 word fill | `components/motion/WordFill.tsx` |
+| M05 card stack | `components/home/SelectedWork.tsx` |
+| M06 service sweep + preview | `components/home/Services.tsx` |
+| M07 pinned horizontal | `components/home/Process.tsx` |
+| M08 bento pop / counters / chips | `components/home/AboutBento.tsx`, `motion/Counter.tsx` |
+| M09 / L03 tiles play on hover | `components/playground/ExperimentTile.tsx` |
+| M10 footer curtain + magnet | `components/layout/Footers.tsx`, `motion/Magnetic.tsx` |
+| M11 page wipe | `components/motion/PageTransition.tsx` (`TLink`) |
+| M12 preloader | `components/motion/Preloader.tsx` |
+| M13 cursor | `components/motion/Cursor.tsx` |
+| M14 smooth scroll + smart nav | `components/motion/SmoothScroll.tsx`, `layout/Header.tsx` |
+| W01–W04 | `components/work/WorkIndex.tsx` |
+| C01–C06 | `components/case/CaseParts.tsx` |
+| L01–L04 | `components/playground/PlaygroundParts.tsx` |
+| A01–A05 | `components/about/AboutParts.tsx` |
+| K01–K04 | `components/contact/ContactParts.tsx` |
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`prefers-reduced-motion` turns off Lenis, marquees, parallax, pins, the cursor, trail and confetti; reveals fall back to short fades.
