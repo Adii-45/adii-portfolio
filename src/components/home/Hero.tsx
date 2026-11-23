@@ -35,7 +35,7 @@ export function Hero() {
 
   return (
     <section className="wrap relative pb-10 pt-2 md:pb-16 md:pt-6">
-      <MetaRow items={["(001) PORTFOLIO '26", "DESIGNER × DEVELOPER", `${site.city}, IN · ${time} ${site.tzLabel}`, "SCROLL ↓"]} />
+      <MetaRow items={["(001) PORTFOLIO '26", "DESIGNER × DEVELOPER", `${site.city.toUpperCase()}, IN · ${time} ${site.tzLabel}`, "SCROLL ↓"]} />
 
       <h1
         aria-label={`${site.first} ${site.last}`}

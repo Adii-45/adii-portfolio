@@ -13,7 +13,7 @@ export const site = {
   last: "Nayak",
   handle: "aditya",
   role: "Designer × Developer",
-  city: "[CITY]",
+  city: "Bengaluru",
   country: "India",
   est: "[YEAR]",
   timezone: "Asia/Kolkata",

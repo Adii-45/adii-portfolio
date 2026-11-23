@@ -17,7 +17,7 @@ export function ContactHero() {
   const time = useLocalTime();
   return (
     <section className="wrap relative pb-10 pt-0 md:pb-16 md:pt-2 lg:pt-6">
-      <MetaRow items={["(K) CONTACT", "REPLIES WITHIN 24H", `${site.city}, IN · ${time} ${site.tzLabel}`, `OPEN FOR ${site.availability.openFor}`]} />
+      <MetaRow items={["(K) CONTACT", "REPLIES WITHIN 24H", `${site.city.toUpperCase()}, IN · ${time} ${site.tzLabel}`, `OPEN FOR ${site.availability.openFor}`]} />
       <div className="mt-6 flex flex-wrap items-end justify-between gap-8 md:mt-7">
         <h1 className="m-0 text-[clamp(110px,19vw,290px)] font-extrabold leading-[0.8] tracking-[-0.06em]">
           <RiseLine block={false}>

@@ -32,7 +32,7 @@ function PeelSticker({ children, rot, delay, className, style }: { children: Rea
 export function AboutHero() {
   return (
     <section className="wrap relative pb-14 pt-0 md:pb-20 md:pt-2 lg:pb-[100px] lg:pt-6">
-      <MetaRow items={["(A) ABOUT", `${site.city}, ${site.country.toUpperCase()}`, site.role.toUpperCase(), `EST. ${site.est}`]} />
+      <MetaRow items={["(A) ABOUT", `${site.city.toUpperCase()}, ${site.country.toUpperCase()}`, site.role.toUpperCase(), `EST. ${site.est}`]} />
       <div className="mt-8 flex flex-wrap items-center gap-10 md:mt-10 lg:gap-12">
         <div className="flex-[1_1_560px]">
           <h1 className="m-0 text-[clamp(72px,11vw,176px)] font-extrabold leading-[0.84] tracking-[-0.055em]">
