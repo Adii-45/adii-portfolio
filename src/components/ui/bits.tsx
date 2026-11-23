@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
 import { site } from "@/content/site";
 import { SPARKLE_PATH } from "@/components/ui/icons";
 
@@ -56,6 +57,15 @@ export function LogoMark({
       >
         <path d={SPARKLE_PATH} fill={spark} stroke="#15151A" strokeWidth="9" strokeLinejoin="round" />
       </svg>
+    </span>
+  );
+}
+
+/** Portrait cropped into the morphing blob (photo lives in /public). */
+export function Portrait({ className = "", sizes = "320px", priority = false }: { className?: string; sizes?: string; priority?: boolean }) {
+  return (
+    <span className={`blob bd relative block aspect-square shrink-0 overflow-hidden bg-tangerine ${className}`}>
+      <Image src={site.photo} alt={`Portrait of ${site.name}`} fill sizes={sizes} priority={priority} className="object-cover object-[50%_18%]" />
     </span>
   );
 }

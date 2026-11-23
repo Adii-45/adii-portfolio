@@ -4,7 +4,7 @@ import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { TLink } from "@/components/motion/PageTransition";
 import { Marquee } from "@/components/motion/Marquee";
-import { BlobMark, Dot, MetaRow, RiseLine } from "@/components/ui/bits";
+import { Dot, MetaRow, Portrait, RiseLine } from "@/components/ui/bits";
 import { ArrowDown, ArrowRight, Check, CircleText, CopyIcon, Plus } from "@/components/ui/icons";
 import { useLocalTime } from "@/hooks/useLocalTime";
 import { budgets, faqs, projectTypes } from "@/content/contact";
@@ -304,7 +304,7 @@ export function ContactAside() {
           <span className="font-mono text-[12px]">MY LOCAL TIME</span>
           <div className="text-[48px] font-extrabold leading-none tracking-[-0.04em] tabular-nums md:text-[56px]">{time}</div>
         </div>
-        <BlobMark size={70} color="#FFDB57" className="bd" />
+        <Portrait className="w-[70px] md:w-[84px]" sizes="84px" />
       </div>
     </aside>
   );

@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { TLink } from "@/components/motion/PageTransition";
 import { Marquee } from "@/components/motion/Marquee";
-import { MetaRow, RiseLine } from "@/components/ui/bits";
+import { MetaRow, Portrait, RiseLine } from "@/components/ui/bits";
 import { Sparkle } from "@/components/ui/icons";
 import { aboutIntro, aboutWords, codeSkills, designSkills, jobs, stickers, values } from "@/content/about";
 import { site } from "@/content/site";
@@ -56,8 +56,8 @@ export function AboutHero() {
           </div>
         </div>
         <div className="relative h-[420px] flex-[1_1_440px] md:h-[600px]">
-          <div className="bd absolute inset-x-6 inset-y-5 flex items-center justify-center overflow-hidden rounded-[32px] bg-bubblegum md:inset-x-10 md:rounded-[40px]">
-            <div className="blob bd flex aspect-square w-[78%] max-w-[420px] items-center justify-center bg-tangerine font-mono text-[14px]">[your photo]</div>
+          <div className="bd absolute inset-x-6 inset-y-5 flex items-center justify-center overflow-hidden rounded-[32px] bg-blue md:inset-x-10 md:rounded-[40px]">
+            <Portrait className="w-[78%] max-w-[420px]" sizes="(min-width: 768px) 420px, 78vw" priority />
           </div>
           <PeelSticker rot={-10} delay={0.5} className="left-0 top-[60px]">
             <span className="bd inline-block rounded-full bg-lime px-[18px] py-3 text-[17px] font-extrabold md:text-[20px]">designer</span>

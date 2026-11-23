@@ -22,7 +22,7 @@ Everything shown on the site lives in `src/content/` — no copy is hardcoded in
 
 Counters (`[N]` placeholders) start animating automatically once you put a real number in.
 
-- Photo: replace the `[your photo]` blob in `src/components/home/AboutBento.tsx` and `src/components/about/AboutParts.tsx` with a `next/image`.
+- Photo: `public/aditya.jpg`, referenced as `photo` in `site.ts` and rendered by `Portrait` (`components/ui/bits.tsx`). Swap the file to change it everywhere.
 - CV: drop `cv.pdf` into `public/` and set `cvHref: "/cv.pdf"` in `site.ts`.
 - Contact form: posts to `src/app/api/contact/route.ts`, which validates and logs. Plug in an email provider (Resend, Postmark…) where the `TODO` is.
 

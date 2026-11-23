@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { Counter } from "@/components/motion/Counter";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { Dot } from "@/components/ui/bits";
+import { Dot, Portrait } from "@/components/ui/bits";
 import { toolbox } from "@/content/home";
 import { site } from "@/content/site";
 
@@ -51,9 +51,9 @@ export function AboutBento() {
       <RevealGroup className="grid grid-cols-2 gap-3 md:auto-rows-[220px] md:gap-5 lg:grid-cols-4" stagger={0.08}>
         <RevealItem
           preset="pop"
-          className="bd relative col-span-2 flex h-[300px] items-center justify-center overflow-hidden rounded-[24px] bg-bubblegum md:col-span-1 md:row-span-2 md:h-auto md:rounded-[32px]"
+          className="bd relative col-span-2 flex h-[300px] items-center justify-center overflow-hidden rounded-[24px] bg-blue md:col-span-1 md:row-span-2 md:h-auto md:rounded-[32px]"
         >
-          <div className="blob bd flex aspect-square w-[72%] max-w-[260px] items-center justify-center bg-tangerine font-mono text-[13px]">[your photo]</div>
+          <Portrait className="w-[72%] max-w-[260px]" sizes="(min-width: 768px) 260px, 72vw" />
           <span className="wiggle bd absolute bottom-4 left-4 rounded-full bg-white px-4 py-1 font-hand text-[28px] font-bold md:bottom-6 md:left-6 md:text-[34px]">
             that&apos;s me!
           </span>

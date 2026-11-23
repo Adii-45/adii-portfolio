@@ -19,6 +19,9 @@ export const site = {
   timezone: "Asia/Kolkata",
   tzLabel: "IST",
 
+  /** Portrait in /public (About bento, About hero, Contact) */
+  photo: "/aditya.jpg",
+
   /** Shown on screen */
   email: "[your@email.com]",
   /** Used for mailto: links */
