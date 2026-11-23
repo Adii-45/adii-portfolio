@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { TLink } from "@/components/motion/PageTransition";
-import { Availability, BlobMark } from "@/components/ui/bits";
+import { Availability, LogoMark } from "@/components/ui/bits";
 import { Close } from "@/components/ui/icons";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { nav, site } from "@/content/site";
@@ -56,8 +56,8 @@ export function Header() {
         style={{ transform: hidden && !open ? "translateY(-110%)" : "translateY(0)" }}
       >
         <div className="wrap flex flex-wrap items-center justify-between gap-4 py-4 md:py-5">
-          <TLink href="/" className="flex items-center gap-2 text-[20px] font-extrabold tracking-[-0.02em] no-underline md:gap-[10px] md:text-[22px]" aria-label={`${site.handle} — home`}>
-            <BlobMark size={36} className="max-md:!size-7" />
+          <TLink href="/" className="group flex items-center gap-2 text-[20px] font-extrabold tracking-[-0.02em] no-underline md:gap-[10px] md:text-[22px]" aria-label={`${site.handle} — home`}>
+            <LogoMark size={36} className="max-md:!text-[28px]" />
             {site.handle}
             <span className="text-tangerine">.</span>
           </TLink>
@@ -135,8 +135,8 @@ function MobileMenu({ open, onClose, isActive }: { open: boolean; onClose: () =>
           transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
         >
           <div className="flex items-center justify-between px-4 py-4">
-            <span className="flex items-center gap-2 text-[20px] font-extrabold">
-              <BlobMark size={28} color="#CBF542" />
+            <span className="group flex items-center gap-2 text-[20px] font-extrabold">
+              <LogoMark size={28} bg="#CBF542" ink="#15151A" spark="#FFFFFF" />
               {site.handle}
               <span className="text-lime">.</span>
             </span>
