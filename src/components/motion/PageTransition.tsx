@@ -51,7 +51,8 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
   const navigate = useCallback(
     (href: string, l?: string) => {
-      const path = href.split("#")[0];
+      // compare pathnames only: "?filter=…" / "#…" never change usePathname()
+      const path = href.split("#")[0].split("?")[0] || pathname;
       if (path === pathname) {
         router.push(href);
         return;
@@ -68,6 +69,20 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     },
     [pathname, router],
   );
+
+  // Safety net: never leave the wipe covering the screen (slow route, failed push…)
+  useEffect(() => {
+    if (phase !== "cover") return;
+    const id = window.setTimeout(() => {
+      pending.current = null;
+      setPhase("reveal");
+      window.setTimeout(() => {
+        setPhase("idle");
+        document.documentElement.classList.remove("is-transitioning");
+      }, REVEAL_MS);
+    }, COVER_MS + 4000);
+    return () => window.clearTimeout(id);
+  }, [phase]);
 
   // Route landed → wipe panels off
   useEffect(() => {
