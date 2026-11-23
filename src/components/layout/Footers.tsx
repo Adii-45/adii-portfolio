@@ -5,7 +5,7 @@ import { TLink } from "@/components/motion/PageTransition";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { site } from "@/content/site";
+import { extLink, site } from "@/content/site";
 
 /** Dark strip at the very bottom of every page. */
 export function BottomBar({ middle, extra }: { middle?: ReactNode; extra?: ReactNode }) {
@@ -73,7 +73,7 @@ export function HomeFooter() {
           </div>
           <nav aria-label="Social" className="flex flex-wrap items-end gap-[10px]">
             {site.socials.map((s) => (
-              <a key={s.name} className="pill rounded-full border-[1.5px] border-white px-5 py-3 font-semibold text-white no-underline" href={s.href}>
+              <a key={s.name} className="pill rounded-full border-[1.5px] border-white px-5 py-3 font-semibold text-white no-underline" href={s.href} {...extLink(s.href)}>
                 {s.name}
               </a>
             ))}

@@ -7,7 +7,7 @@ import { TLink } from "@/components/motion/PageTransition";
 import { Availability, LogoMark } from "@/components/ui/bits";
 import { Close } from "@/components/ui/icons";
 import { useLenis } from "@/components/motion/SmoothScroll";
-import { nav, site } from "@/content/site";
+import { nav, extLink, site } from "@/content/site";
 
 /**
  * Primary nav. M14 smart nav: hides on scroll down, returns on scroll up;
@@ -171,7 +171,7 @@ function MobileMenu({ open, onClose, isActive }: { open: boolean; onClose: () =>
             </TLink>
             <div className="flex justify-between font-mono text-[12px]">
               {site.socials.map((s) => (
-                <a key={s.name} href={s.href} className="text-white">
+                <a key={s.name} href={s.href} {...extLink(s.href)} className="text-white">
                   {s.short}
                 </a>
               ))}

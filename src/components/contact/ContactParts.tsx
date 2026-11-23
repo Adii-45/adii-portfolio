@@ -8,7 +8,7 @@ import { Dot, MetaRow, Portrait, RiseLine } from "@/components/ui/bits";
 import { ArrowDown, ArrowRight, Check, CircleText, CopyIcon, Plus } from "@/components/ui/icons";
 import { useLocalTime } from "@/hooks/useLocalTime";
 import { budgets, faqs, projectTypes } from "@/content/contact";
-import { site } from "@/content/site";
+import { extLink, site } from "@/content/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -292,7 +292,7 @@ export function ContactAside() {
       <div className="bd flex flex-col gap-1 rounded-[24px] bg-white p-5 md:rounded-[32px] md:p-7">
         <span className="label-mono mb-[10px] text-[12px]">ELSEWHERE</span>
         {site.socials.map((s) => (
-          <a key={s.name} href={s.href} className="flex items-center justify-between border-b-[1.5px] border-stone py-[14px] text-[20px] font-bold text-ink no-underline hover:text-blue md:text-[22px]">
+          <a key={s.name} href={s.href} {...extLink(s.href)} className="flex items-center justify-between border-b-[1.5px] border-stone py-[14px] text-[20px] font-bold text-ink no-underline hover:text-blue md:text-[22px]">
             {s.name}
             <span className="font-mono text-[13px] font-normal text-muted">{s.handle} ↗</span>
           </a>

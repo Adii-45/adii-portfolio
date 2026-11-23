@@ -23,9 +23,9 @@ export const site = {
   photo: "/aditya.jpg",
 
   /** Shown on screen */
-  email: "[your@email.com]",
+  email: "adi.nayak45@gmail.com",
   /** Used for mailto: links */
-  emailHref: "mailto:hello@example.com",
+  emailHref: "mailto:adi.nayak45@gmail.com",
   /** Put your CV at /public/cv.pdf and change this to "/cv.pdf" */
   cvHref: "#",
 
@@ -51,9 +51,10 @@ export const site = {
   },
 
   socials: [
-    { name: "LinkedIn", short: "LinkedIn", handle: "[handle]", href: "#" },
-    { name: "GitHub", short: "GitHub", handle: "[handle]", href: "#" },
-    { name: "Dribbble", short: "Dribbble", handle: "[handle]", href: "#" },
+    { name: "LinkedIn", short: "LinkedIn", handle: "in/adityanayak45", href: "https://www.linkedin.com/in/adityanayak45/" },
+    { name: "GitHub", short: "GitHub", handle: "@Adii-45", href: "https://github.com/Adii-45" },
+    { name: "Dribbble", short: "Dribbble", handle: "@adi-nayak45", href: "https://dribbble.com/adi-nayak45" },
+    // TODO: add your X handle + URL
     { name: "X / Twitter", short: "X", handle: "[handle]", href: "#" },
   ],
 } as const;
@@ -64,3 +65,7 @@ export const nav = [
   { label: "Playground", href: "/playground", n: "03", short: "Lab" },
   { label: "Contact", href: "/contact", n: "04" },
 ] as const;
+
+/** Open real external profiles in a new tab; "#" placeholders stay inert. */
+export const extLink = (href: string) =>
+  href.startsWith("http") ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
