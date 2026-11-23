@@ -27,7 +27,7 @@ const socialsLine = site.socials.map((s) => s.short).join(" · ");
 
 /**
  * Home footer — M10: curtain reveal (content rises out from under the page),
- * magnetic "Say hi" button, giant "nayak©" wordmark slides y 40% → 8%.
+ * magnetic "Say hi" button.
  */
 export function HomeFooter() {
   const root = useRef<HTMLElement>(null);
@@ -39,11 +39,6 @@ export function HomeFooter() {
         "[data-curtain]",
         { yPercent: -18 },
         { yPercent: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 30%", scrub: true } },
-      );
-      gsap.fromTo(
-        "[data-wordmark]",
-        { yPercent: 40 },
-        { yPercent: 8, ease: "none", scrollTrigger: { trigger: "[data-wordmark]", start: "top bottom", end: "bottom bottom", scrub: true } },
       );
     },
     { scope: root },
@@ -83,11 +78,6 @@ export function HomeFooter() {
               </a>
             ))}
           </nav>
-        </div>
-      </div>
-      <div aria-hidden="true" className="mt-5 overflow-hidden">
-        <div data-wordmark className="whitespace-nowrap text-center text-[25vw] font-extrabold leading-[0.78] tracking-[-0.06em] text-bubblegum" style={{ transform: "translateY(8%)" }}>
-          {site.last.toLowerCase()}©
         </div>
       </div>
       <BottomBar middle="Designed in Figma · Built with Next.js + GSAP" />

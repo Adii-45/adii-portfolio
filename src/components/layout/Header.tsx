@@ -66,6 +66,11 @@ export function Header() {
             aria-label="Primary"
             className={`bd hidden items-center gap-1 rounded-full bg-white transition-[padding] duration-300 md:flex lg:gap-[6px] ${compact ? "p-1" : "p-[5px] lg:p-[6px]"}`}
           >
+            {pathname !== "/" && (
+              <TLink href="/" className="pill rounded-full px-4 py-[10px] text-[15px] font-semibold no-underline hover:text-blue lg:px-[18px]">
+                Home
+              </TLink>
+            )}
             {nav.slice(0, 3).map((item) => {
               const active = isActive(item.href);
               return (
