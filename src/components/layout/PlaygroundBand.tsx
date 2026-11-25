@@ -2,14 +2,15 @@ import { TLink } from "@/components/motion/PageTransition";
 import { Marquee } from "@/components/motion/Marquee";
 import { Sparkle } from "@/components/ui/icons";
 
-/** Tangerine "Want weirder stuff? Visit the Playground →" band. */
-export function PlaygroundBand() {
-  const words = ["Want weirder stuff?", "Visit the Playground →"];
+/** Tilted marquee band that links somewhere (playground, the other work track…). */
+export function Band({ words, href, bg = "#FF6A2B", label }: { words: string[]; href: string; bg?: string; label?: string }) {
   const list = [...words, ...words];
   return (
     <TLink
-      href="/playground"
-      className="relative mx-[-6%] mb-[72px] block w-[112%] rotate-[-3deg] border-y-[1.5px] border-ink bg-tangerine py-4 text-ink no-underline md:mx-[-3%] md:mb-[110px] md:w-[106%] md:rotate-[-2deg] md:py-[22px] lg:mx-[-2%] lg:mb-[140px] lg:w-[104%] lg:rotate-[-1.5deg] lg:py-[30px]"
+      href={href}
+      label={label}
+      className="relative mx-[-6%] mb-[72px] block w-[112%] rotate-[-3deg] border-y-[1.5px] border-ink py-4 text-ink no-underline md:mx-[-3%] md:mb-[110px] md:w-[106%] md:rotate-[-2deg] md:py-[22px] lg:mx-[-2%] lg:mb-[140px] lg:w-[104%] lg:rotate-[-1.5deg] lg:py-[30px]"
+      style={{ background: bg }}
     >
       <Marquee duration={22}>
         {list.map((b, i) => (
@@ -21,4 +22,9 @@ export function PlaygroundBand() {
       </Marquee>
     </TLink>
   );
+}
+
+/** Tangerine "Want weirder stuff? Visit the Playground →" band. */
+export function PlaygroundBand() {
+  return <Band words={["Want weirder stuff?", "Visit the Playground →"]} href="/playground" />;
 }

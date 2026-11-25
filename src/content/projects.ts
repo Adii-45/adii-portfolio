@@ -6,12 +6,17 @@
 
 export type ShotKind = "browser" | "blob" | "code" | "phones" | "tokens" | "wide";
 export type Category = "Product" | "Web" | "Brand" | "Dev" | "Motion";
+/** Which work page a project lives on. */
+export type Track = "design" | "dev";
 
 export type Project = {
   slug: string;
   no: string;
   name: string;
   category: Category;
+  track: Track;
+  /** filter chip on its track page */
+  type: string;
   discipline: string;
   stack: string;
   year: string;
@@ -73,22 +78,22 @@ const caseDefaults = {
 
 type Seed = Pick<
   Project,
-  "no" | "category" | "discipline" | "stack" | "year" | "bg" | "shot" | "kind" | "featured"
+  "no" | "category" | "track" | "type" | "discipline" | "stack" | "year" | "bg" | "shot" | "kind" | "featured"
 >;
 
 const seeds: Seed[] = [
-  { no: "01", category: "Product", discipline: "Product design", stack: "Figma · Next.js", year: "2026", bg: "#BFE3FF", shot: "#3050FF", kind: "browser", featured: true },
-  { no: "02", category: "Brand", discipline: "Brand identity", stack: "Illustrator · Framer", year: "2026", bg: "#FFDB57", shot: "#FF6A2B", kind: "blob", featured: true },
-  { no: "03", category: "Dev", discipline: "Front-end", stack: "React · Motion", year: "2025", bg: "#FF9ED8", shot: "#15151A", kind: "code", featured: true },
-  { no: "04", category: "Product", discipline: "Mobile app", stack: "Figma · React Native", year: "2025", bg: "#BDF2DA", shot: "#D9CCFF", kind: "phones", featured: true },
-  { no: "05", category: "Product", discipline: "Design system", stack: "Tokens · Storybook", year: "2025", bg: "#D9CCFF", shot: "#CBF542", kind: "tokens", featured: true },
-  { no: "06", category: "Motion", discipline: "Scroll story", stack: "GSAP · Three.js", year: "2024", bg: "#CBF542", shot: "#FF9ED8", kind: "wide", featured: true },
-  { no: "07", category: "Web", discipline: "Landing page", stack: "Webflow · GSAP", year: "2024", bg: "#FFDB57", shot: "#3050FF", kind: "browser" },
-  { no: "08", category: "Product", discipline: "Dashboard UI", stack: "Figma · TypeScript", year: "2023", bg: "#BFE3FF", shot: "#CBF542", kind: "tokens" },
-  { no: "09", category: "Web", discipline: "Marketing site", stack: "Next.js · Sanity", year: "2023", bg: "#BDF2DA", shot: "#FF6A2B", kind: "browser" },
-  { no: "10", category: "Brand", discipline: "Visual identity", stack: "Figma · After Effects", year: "2022", bg: "#FF9ED8", shot: "#FFDB57", kind: "blob" },
-  { no: "11", category: "Web", discipline: "E-commerce", stack: "Shopify · Liquid", year: "2022", bg: "#D9CCFF", shot: "#15151A", kind: "code" },
-  { no: "12", category: "Dev", discipline: "Component library", stack: "React · Storybook", year: "2021", bg: "#CBF542", shot: "#D9CCFF", kind: "phones" },
+  { no: "01", category: "Product", track: "design", type: "UI/UX", discipline: "Product design", stack: "Figma · Next.js", year: "2026", bg: "#BFE3FF", shot: "#3050FF", kind: "browser", featured: true },
+  { no: "02", category: "Brand", track: "design", type: "Brand", discipline: "Brand identity", stack: "Illustrator · Framer", year: "2026", bg: "#FFDB57", shot: "#FF6A2B", kind: "blob", featured: true },
+  { no: "03", category: "Dev", track: "dev", type: "Front-end", discipline: "Front-end", stack: "React · Motion", year: "2025", bg: "#FF9ED8", shot: "#15151A", kind: "code", featured: true },
+  { no: "04", category: "Product", track: "design", type: "Mobile", discipline: "Mobile app", stack: "Figma · React Native", year: "2025", bg: "#BDF2DA", shot: "#D9CCFF", kind: "phones", featured: true },
+  { no: "05", category: "Product", track: "design", type: "Systems", discipline: "Design system", stack: "Tokens · Storybook", year: "2025", bg: "#D9CCFF", shot: "#CBF542", kind: "tokens", featured: true },
+  { no: "06", category: "Motion", track: "dev", type: "Motion", discipline: "Scroll story", stack: "GSAP · Three.js", year: "2024", bg: "#CBF542", shot: "#FF9ED8", kind: "wide", featured: true },
+  { no: "07", category: "Web", track: "dev", type: "Web", discipline: "Landing page", stack: "Webflow · GSAP", year: "2024", bg: "#FFDB57", shot: "#3050FF", kind: "browser" },
+  { no: "08", category: "Product", track: "design", type: "UI/UX", discipline: "Dashboard UI", stack: "Figma · TypeScript", year: "2023", bg: "#BFE3FF", shot: "#CBF542", kind: "tokens" },
+  { no: "09", category: "Web", track: "dev", type: "Web", discipline: "Marketing site", stack: "Next.js · Sanity", year: "2023", bg: "#BDF2DA", shot: "#FF6A2B", kind: "browser" },
+  { no: "10", category: "Brand", track: "design", type: "Brand", discipline: "Visual identity", stack: "Figma · After Effects", year: "2022", bg: "#FF9ED8", shot: "#FFDB57", kind: "blob" },
+  { no: "11", category: "Web", track: "dev", type: "Web", discipline: "E-commerce", stack: "Shopify · Liquid", year: "2022", bg: "#D9CCFF", shot: "#15151A", kind: "code" },
+  { no: "12", category: "Dev", track: "dev", type: "Front-end", discipline: "Component library", stack: "React · Storybook", year: "2021", bg: "#CBF542", shot: "#D9CCFF", kind: "phones" },
 ];
 
 export const projects: Project[] = seeds.map((s) => ({
@@ -106,10 +111,59 @@ export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
+/** Next project on the same track (wraps around). */
 export function getNextProject(slug: string) {
-  const i = projects.findIndex((p) => p.slug === slug);
-  return projects[(i + 1) % projects.length];
+  const cur = getProject(slug);
+  const list = cur ? projects.filter((p) => p.track === cur.track) : projects;
+  const i = list.findIndex((p) => p.slug === slug);
+  return list[(i + 1) % list.length];
 }
+
+/* ─────────────── Work tracks (/work/design, /work/dev) ─────────────── */
+
+export type TrackInfo = {
+  id: Track;
+  href: string;
+  title: string;
+  /** shown in the nav dropdown + hub door */
+  blurb: string;
+  tagline: string;
+  meta: string;
+  types: string[];
+  /** door / accent colours */
+  bg: string;
+  shot: string;
+  kind: ShotKind;
+};
+
+export const tracks: Record<Track, TrackInfo> = {
+  design: {
+    id: "design",
+    href: "/work/design",
+    title: "Design",
+    blurb: "Product, brand, mobile + systems",
+    tagline: "pixels with a point",
+    meta: "UI/UX · BRAND · MOBILE · SYSTEMS",
+    types: ["UI/UX", "Brand", "Mobile", "Systems"],
+    bg: "#FF9ED8",
+    shot: "#3050FF",
+    kind: "browser",
+  },
+  dev: {
+    id: "dev",
+    href: "/work/dev",
+    title: "Dev",
+    blurb: "Front-end, motion + web builds",
+    tagline: "ships in React",
+    meta: "FRONT-END · WEB · MOTION",
+    types: ["Front-end", "Web", "Motion"],
+    bg: "#CBF542",
+    shot: "#15151A",
+    kind: "code",
+  },
+};
+
+export const trackProjects = (t: Track) => projects.filter((p) => p.track === t);
 
 /** label for the home page cards ("02 — BRAND") */
 export const homeLabel: Record<ShotKind, string> = {

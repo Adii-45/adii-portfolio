@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { WorkIndex } from "@/components/work/WorkIndex";
+import { WorkHub } from "@/components/work/WorkHub";
 import { PlaygroundBand } from "@/components/layout/PlaygroundBand";
 import { PageFooter } from "@/components/layout/Footers";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Selected product design, front-end and motion projects.",
+  description: "Design work, dev work and open source — pick a door.",
 };
 
 export default function WorkPage() {
   return (
     <>
-      <WorkIndex />
+      <WorkHub />
       <PlaygroundBand />
       <PageFooter
         title={

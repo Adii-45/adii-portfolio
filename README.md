@@ -14,11 +14,12 @@ Everything shown on the site lives in `src/content/` — no copy is hardcoded in
 | File | What's in it |
 | --- | --- |
 | `site.ts` | name, city, email (display + `mailto:`), CV link, socials, availability, stats, "currently" |
-| `projects.ts` | the 12 projects + case-study fields (overview, problem, goal, results, quote). Add `cover: "/covers/x.jpg"` to replace the illustrated placeholder with a real image |
+| `projects.ts` | the 12 projects + case-study fields (overview, problem, goal, results, quote). Each has a `track` (`design` / `dev`) that decides whether it shows on /work/design or /work/dev, and a `type` for that page's filter chips. `tracks` holds each page's title, tagline and filters. Add `cover: "/covers/x.jpg"` to replace the illustrated placeholder with a real image |
 | `home.ts` | marquee words, services, process steps, toolbox chips |
 | `about.ts` | intro, skills, timeline, values, sticker-wall labels |
 | `playground.ts` | experiments, featured experiment, lab notes |
 | `contact.ts` | project types, budgets, FAQ |
+| `opensource.ts` | GitHub stats, OpenTelemetry roles + workstreams, the PR list, programs. A snapshot (25 Nov 2026), nothing is fetched at runtime; refresh numbers and PRs here |
 
 Counters (`[N]` placeholders) start animating automatically once you put a real number in.
 
@@ -44,10 +45,14 @@ Counters (`[N]` placeholders) start animating automatically once you put a real 
 | M12 preloader | `components/motion/Preloader.tsx` |
 | M13 cursor | `components/motion/Cursor.tsx` |
 | M14 smooth scroll + smart nav | `components/motion/SmoothScroll.tsx`, `layout/Header.tsx` |
-| W01–W04 | `components/work/WorkIndex.tsx` |
+| W00 work hub (/work: three doors + everything) | `components/work/WorkHub.tsx` |
+| W01–W04 (/work/design, /work/dev) | `components/work/WorkIndex.tsx` (`TrackIndex`) |
+| N01 nav “Work ▾” dropdown | `components/layout/Header.tsx` (`WorkMenu`) |
 | C01–C06 | `components/case/CaseParts.tsx` |
 | L01–L04 | `components/playground/PlaygroundParts.tsx` |
 | A01–A05 | `components/about/AboutParts.tsx` |
 | K01–K04 | `components/contact/ContactParts.tsx` |
+| M15 open-source home band | `components/home/OpenSourceTeaser.tsx` (program chips use `motion/ChipPit.tsx`, shared with the toolbox) |
+| O01–O05 (/open-source) | `components/oss/OssParts.tsx` |
 
 `prefers-reduced-motion` turns off Lenis, marquees, parallax, pins, the cursor, trail and confetti; reveals fall back to short fades.

@@ -242,6 +242,19 @@ html.is-loading .ltr {
   transition: transform 0.4s var(--ease-spring);
 }
 
+/* M15 / O04 · open-source PR rows: sweep in + arrow turns */
+.oss-row {
+  transition: background 0.35s var(--ease-out), padding 0.35s var(--ease-out);
+}
+.oss-row .arr {
+  transition: transform 0.45s var(--ease-spring);
+}
+@media (hover: hover) {
+  .oss-row:hover { padding-left: 12px; }
+  .oss-row:hover .arr { transform: rotate(45deg); }
+  .oss-row[data-fill]:hover { background: #fff; padding-left: 20px; }
+}
+
 /* M09 / L03 · playground tiles play on hover, paused otherwise */
 .tile {
   transition: transform 0.5s var(--ease-spring);

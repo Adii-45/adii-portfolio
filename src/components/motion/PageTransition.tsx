@@ -27,9 +27,12 @@ const TransitionContext = createContext<Ctx>({ navigate: () => {} });
 const LABELS: Record<string, string> = {
   "/": "Home",
   "/work": "Work",
+  "/work/design": "Design",
+  "/work/dev": "Dev",
   "/about": "About",
   "/playground": "Playground",
   "/contact": "Contact",
+  "/open-source": "Open source",
 };
 
 function labelFor(href: string) {

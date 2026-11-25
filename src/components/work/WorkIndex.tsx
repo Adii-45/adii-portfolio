@@ -4,18 +4,19 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, LayoutGroup, motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
 import { TLink } from "@/components/motion/PageTransition";
 import { ProjectShot } from "@/components/ui/ProjectShot";
-import { ArrowRight, ArrowUpRight, GridIcon, ListIcon } from "@/components/ui/icons";
+import { ArrowRight, ArrowUpRight, GridIcon, ListIcon, Sparkle } from "@/components/ui/icons";
 import { MetaRow, RiseLine } from "@/components/ui/bits";
-import { categories, featuredProjects, projects, type Category, type Project } from "@/content/projects";
+import { trackProjects, tracks, type Project, type Track } from "@/content/projects";
 
-type Filter = "All" | Category;
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const years = projects.map((p) => Number(p.year));
-const range = `${Math.min(...years)} — ${Math.max(...years)}`;
+const rangeOf = (list: Project[]) => {
+  const years = list.map((p) => Number(p.year));
+  return `${Math.min(...years)} — ${Math.max(...years)}`;
+};
 
 /** W01 · count 00 → N in steps over 0.8s */
-function StepCount({ to }: { to: number }) {
+export function StepCount({ to }: { to: number }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -84,8 +85,17 @@ function Card({ p, i, all }: { p: Project; i: number; all: boolean }) {
   );
 }
 
+function TrackTag({ t }: { t: Track }) {
+  return (
+    <span className="bd inline-flex items-center gap-[6px] rounded-full bg-white px-[10px] py-[3px] text-[12px] font-bold">
+      <span className="bd size-[9px] rounded-full" style={{ background: tracks[t].bg }} />
+      {tracks[t].title}
+    </span>
+  );
+}
+
 /** W04 · list rows fill lime; cover follows the cursor and tilts with x-velocity. */
-function IndexList({ rows }: { rows: Project[] }) {
+export function IndexList({ rows, showTrack = false }: { rows: Project[]; showTrack?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<Project | null>(null);
   const mx = useMotionValue(0);
@@ -125,11 +135,15 @@ function IndexList({ rows }: { rows: Project[] }) {
             <span>
               <span className="block text-[22px] font-extrabold leading-[1.05] tracking-[-0.03em] md:text-[30px] lg:text-[40px] lg:leading-none lg:tracking-[-0.04em]">{r.name}</span>
               <span className="text-[13px] text-muted md:text-[15px] lg:hidden">
+                {showTrack && <span className="mr-1 font-semibold text-ink">{tracks[r.track].title} ·</span>}
                 {r.discipline} · <span className="md:hidden">{r.year}</span>
                 <span className="hidden md:inline">{r.stack}</span>
               </span>
             </span>
-            <span className="hidden text-[17px] lg:block">{r.discipline}</span>
+            <span className="hidden items-center gap-2 text-[17px] lg:flex">
+              {r.discipline}
+              {showTrack && <TrackTag t={r.track} />}
+            </span>
             <span className="hidden text-[17px] text-muted lg:block">{r.stack}</span>
             <span className="hidden font-mono text-[13px] md:block lg:text-[14px]">{r.year}</span>
             <ArrowUpRight size={22} stroke="#15151A" className="size-[18px] md:size-5 lg:size-[22px]" />
@@ -148,29 +162,33 @@ function IndexList({ rows }: { rows: Project[] }) {
   );
 }
 
-export function WorkIndex() {
-  const [filter, setFilter] = useState<Filter>("All");
+/** /work/design and /work/dev — W01–W04 on one track's projects. */
+export function TrackIndex({ track }: { track: Track }) {
+  const t = tracks[track];
+  const list0 = trackProjects(track);
+  const [filter, setFilter] = useState<string>("All");
   const [view, setView] = useState<"grid" | "list">("grid");
   const reduce = useReducedMotion();
+  const isDev = track === "dev";
 
-  // ?filter=Web from the home page chips
+  // ?filter=Brand deep links
   useEffect(() => {
     const f = new URLSearchParams(window.location.search).get("filter");
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (f && (categories as string[]).includes(f)) setFilter(f as Category);
-  }, []);
+    if (f && t.types.includes(f)) setFilter(f);
+  }, [t.types]);
 
   const counts = useMemo(() => {
-    const c: Record<string, number> = { All: projects.length };
-    categories.forEach((cat) => (c[cat] = projects.filter((p) => p.category === cat).length));
+    const c: Record<string, number> = { All: list0.length };
+    t.types.forEach((ty) => (c[ty] = list0.filter((p) => p.type === ty).length));
     return c;
-  }, []);
+  }, [list0, t.types]);
 
   const all = filter === "All";
-  const grid = all ? featuredProjects : projects.filter((p) => p.category === filter);
-  const list = [...(all ? projects : projects.filter((p) => p.category === filter))].sort((a, b) => Number(b.no) - Number(a.no));
+  const grid = all ? list0 : list0.filter((p) => p.type === filter);
+  const list = [...grid].sort((a, b) => Number(b.no) - Number(a.no));
 
-  const pick = (f: Filter) => {
+  const pick = (f: string) => {
     setFilter(f);
     const url = new URL(window.location.href);
     if (f === "All") url.searchParams.delete("filter");
@@ -196,32 +214,51 @@ export function WorkIndex() {
     <>
       {/* HERO */}
       <section className="wrap relative pb-8 pt-0 md:pb-12 md:pt-2 lg:pb-14 lg:pt-6">
-        <MetaRow items={["(W) INDEX", `${projects.length} PROJECTS`, range, "PRODUCT · WEB · BRAND · DEV"]} />
+        <MetaRow
+          items={[
+            <TLink key="b" href="/work" className="text-ink no-underline hover:text-blue">
+              ← ALL WORK
+            </TLink>,
+            `${list0.length} ${t.title.toUpperCase()} PROJECTS`,
+            rangeOf(list0),
+            t.meta,
+          ]}
+        />
         <div className="mt-5 flex flex-wrap items-end justify-between gap-8 md:mt-6 lg:mt-7">
-          <h1 className="relative m-0 flex items-start text-[136px] font-extrabold leading-[0.8] tracking-[-0.06em] md:text-[230px] lg:text-[clamp(110px,20vw,300px)]">
+          <h1
+            className={`relative m-0 flex items-start font-extrabold leading-[0.8] tracking-[-0.06em] ${
+              isDev ? "text-[136px] md:text-[230px] lg:text-[clamp(110px,20vw,300px)]" : "text-[92px] md:text-[168px] lg:text-[clamp(96px,15vw,230px)]"
+            }`}
+          >
             <RiseLine block={false}>
-              {"Work".split("").map((c, i) => (
+              {t.title.split("").map((c, i) => (
                 <span key={i} className="ltr" style={{ animationDelay: `${i * 0.06}s` }}>
                   {c}
                 </span>
               ))}
             </RiseLine>
+            {isDev && <span aria-hidden="true" className="caret ml-[0.04em] mt-[0.12em] inline-block h-[0.62em] w-[0.12em] rounded-[0.02em] bg-lime" />}
             <span className="pt-[0.06em]">
               <span className="ml-1 block font-mono text-[14px] font-normal leading-none tracking-normal md:ml-2 md:text-[22px] lg:ml-[10px] lg:text-[0.12em]">
-                (<StepCount to={projects.length} />)
+                (<StepCount to={list0.length} />)
               </span>
             </span>
+            {!isDev && (
+              <span aria-hidden="true" className="absolute -right-[0.35em] top-[0.05em] hidden md:block">
+                <Sparkle fill="#FF6A2B" className="spin !size-[0.3em]" />
+              </span>
+            )}
           </h1>
           <div className="flex w-full items-center justify-between gap-5 md:w-auto md:flex-col md:items-end lg:pb-5">
-            <p className="wiggle m-0 origin-right font-hand text-[26px] font-bold text-blue md:text-[30px] lg:text-[34px]">the good stuff, mostly shipped</p>
+            <p className="wiggle m-0 origin-right font-hand text-[26px] font-bold text-blue md:text-[30px] lg:text-[34px]">{t.tagline}</p>
             <div role="group" aria-label="View" className="bd hidden rounded-full bg-white p-1 md:flex lg:p-[5px]">
               {viewBtn("grid", "Grid", GridIcon)}
               {viewBtn("list", "List", ListIcon)}
             </div>
           </div>
         </div>
-        <div role="group" aria-label="Filter projects" className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 md:mx-0 md:mt-7 md:px-0 lg:mt-9 lg:flex-wrap">
-          {(["All", ...categories] as Filter[]).map((f) => {
+        <div role="group" aria-label={`Filter ${t.title.toLowerCase()} projects`} className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 md:mx-0 md:mt-7 md:px-0 lg:mt-9 lg:flex-wrap">
+          {["All", ...t.types].map((f) => {
             const on = filter === f;
             return (
               <motion.button
@@ -259,7 +296,7 @@ export function WorkIndex() {
       {/* INDEX LIST */}
       <section className="wrap relative pb-14 md:pb-24 lg:pb-[120px]">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-12 md:mb-6 lg:mb-8">
-          <h2 className="m-0 text-[52px] font-extrabold leading-[0.9] tracking-[-0.05em] md:text-[80px] lg:text-[clamp(56px,8vw,120px)]">Full index</h2>
+          <h2 className="m-0 text-[52px] font-extrabold leading-[0.9] tracking-[-0.05em] md:text-[80px] lg:text-[clamp(56px,8vw,120px)]">Index</h2>
           <span className="label-mono hidden text-[12px] md:inline lg:text-[13px]">
             <span className="hidden lg:inline">(LIST VIEW) · SORT: </span>NEWEST ↓
           </span>

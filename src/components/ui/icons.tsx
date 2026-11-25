@@ -36,6 +36,14 @@ export function ArrowDown({ size = 20, stroke = "currentColor", width = 2.4, ...
   );
 }
 
+export function ChevronDown({ size = 16, stroke = "currentColor", width = 2.6, ...rest }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...rest}>
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
 export function Plus({ size = 18, stroke = "currentColor", width = 2.6, ...rest }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth={width} strokeLinecap="round" aria-hidden="true" {...rest}>

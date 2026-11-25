@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { ChipPit } from "@/components/motion/ChipPit";
 import { Counter } from "@/components/motion/Counter";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Dot, Portrait } from "@/components/ui/bits";
@@ -13,30 +12,12 @@ import { site } from "@/content/site";
  * counters tick 0 → N, toolbox chips drop in, bounce, and are draggable.
  */
 function Toolbox() {
-  const box = useRef<HTMLDivElement>(null);
-  const inView = useInView(box, { once: true, margin: "-15% 0px" });
-  const reduce = useReducedMotion();
-
   return (
-    <div ref={box} className="absolute inset-x-5 bottom-[18px] top-14 flex flex-wrap content-end items-end gap-2">
-      {toolbox.map((c, i) => (
-        <motion.span
-          key={c.label}
-          drag
-          dragConstraints={box}
-          dragElastic={0.2}
-          whileDrag={{ scale: 1.1, rotate: 0, zIndex: 5, boxShadow: "4px 6px 0 #15151A" }}
-          initial={reduce ? false : { y: -260, rotate: 0, opacity: 0 }}
-          animate={inView ? { y: 0, rotate: c.rot, opacity: 1 } : undefined}
-          transition={{ type: "spring", stiffness: 260, damping: 14, delay: reduce ? 0 : 0.1 + i * 0.07 }}
-          data-cursor="Drag"
-          className="chip bd touch-none select-none rounded-full px-3 py-[6px] text-[12px] font-bold md:px-5 md:py-3 md:text-[18px]"
-          style={{ background: c.bg }}
-        >
-          {c.label}
-        </motion.span>
-      ))}
-    </div>
+    <ChipPit
+      chips={toolbox}
+      className="absolute inset-x-5 bottom-[18px] top-14"
+      chipClassName="px-3 py-[6px] text-[12px] md:px-5 md:py-3 md:text-[18px]"
+    />
   );
 }
 

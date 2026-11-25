@@ -7,7 +7,7 @@ import { ArrowRight } from "@/components/ui/icons";
 import { Tag } from "@/components/ui/bits";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { featuredProjects, homeLabel, projects, categories } from "@/content/projects";
+import { featuredProjects, homeLabel, projects, tracks } from "@/content/projects";
 
 /**
  * Selected work — M05: on desktop the featured card pins at top: 96px while
@@ -43,13 +43,17 @@ export function SelectedWork() {
           <br />
           work<sup className="top-[0.18em] ml-2 align-top font-mono text-[0.16em] font-normal tracking-normal">({String(featuredProjects.slice(0, 4).length).padStart(2, "0")})</sup>
         </h2>
-        <div role="group" aria-label="Filter projects" className="hidden flex-wrap gap-2 md:flex">
+        <div role="group" aria-label="Browse work" className="hidden flex-wrap gap-2 md:flex">
           <TLink href="/work" className="pill bd rounded-full bg-ink px-5 py-3 text-[15px] font-bold text-white no-underline">
             All
           </TLink>
-          {categories.slice(0, 4).map((c) => (
-            <TLink key={c} href={`/work?filter=${c}`} className="pill bd rounded-full px-5 py-3 text-[15px] font-semibold text-ink no-underline">
-              {c}
+          {[
+            { label: "Design", href: tracks.design.href },
+            { label: "Dev", href: tracks.dev.href },
+            { label: "Open source", href: "/open-source" },
+          ].map((c) => (
+            <TLink key={c.href} href={c.href} className="pill bd rounded-full px-5 py-3 text-[15px] font-semibold text-ink no-underline">
+              {c.label}
             </TLink>
           ))}
         </div>

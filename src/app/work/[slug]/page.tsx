@@ -4,7 +4,7 @@ import { TLink } from "@/components/motion/PageTransition";
 import { BottomBar } from "@/components/layout/Footers";
 import { RiseLine } from "@/components/ui/bits";
 import { ChapterNav, Cover, DragGallery, NextProject, Results, SystemBuild } from "@/components/case/CaseParts";
-import { getNextProject, getProject, projects } from "@/content/projects";
+import { getNextProject, getProject, projects, trackProjects, tracks } from "@/content/projects";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -22,8 +22,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const project = getProject(slug);
   if (!project) notFound();
   const next = getNextProject(slug);
-  const index = projects.findIndex((p) => p.slug === slug) + 1;
-  const nextIndex = projects.findIndex((p) => p.slug === next.slug) + 1;
+  const siblings = trackProjects(project.track);
+  const index = siblings.findIndex((p) => p.slug === slug) + 1;
+  const nextIndex = siblings.findIndex((p) => p.slug === next.slug) + 1;
 
   const words = project.name.split(" ");
   const cut = Math.ceil(words.length / 2);
@@ -42,11 +43,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {/* HERO */}
       <section className="wrap relative pb-8 pt-0 md:pb-12 md:pt-2 lg:pt-6">
         <div className="flex flex-wrap justify-between gap-4 border-t-[1.5px] border-ink pt-[14px] font-mono text-[11px] text-muted md:text-[13px]">
-          <TLink href="/work" className="text-ink no-underline">
-            ← ALL WORK
+          <TLink href={tracks[project.track].href} className="text-ink no-underline">
+            ← {tracks[project.track].title.toUpperCase()} WORK
           </TLink>
           <span>
-            (C) CASE STUDY {String(index).padStart(2, "0")} / {projects.length}
+            (C) {tracks[project.track].title.toUpperCase()} {String(index).padStart(2, "0")} / {siblings.length}
           </span>
           <span className="hidden md:inline">{project.discipline.toUpperCase()} · FRONT-END</span>
           <span className="hidden md:inline">{project.year}</span>
@@ -102,11 +103,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <DragGallery />
       <SystemBuild project={project} />
       <Results project={project} />
-      <NextProject next={next} index={nextIndex} total={projects.length} />
+      <NextProject next={next} index={nextIndex} total={siblings.length} />
       <BottomBar
         extra={
-          <TLink href="/work" className="text-paper">
-            ← All work
+          <TLink href={tracks[project.track].href} className="text-paper">
+            ← {tracks[project.track].title} work
           </TLink>
         }
       />
