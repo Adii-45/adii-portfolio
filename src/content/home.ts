@@ -37,10 +37,10 @@ export const services = [
 ];
 
 export const process = [
-  { n: "01", title: "Discover", body: "Goals, users, constraints. I ask too many questions on purpose.", short: "Goals, users, constraints.", bg: "#FF9ED8", rot: 0 },
-  { n: "02", title: "Design", body: "Flows to hi-fi in Figma, with motion prototyped early — not bolted on.", short: "Hi-fi + motion prototypes.", bg: "#FFDB57", rot: -2 },
-  { n: "03", title: "Build", body: "Component-first code that matches the file pixel for pixel.", short: "Component-first code.", bg: "#BFE3FF", rot: 0 },
-  { n: "04", title: "Ship & polish", body: "Launch, measure, then sweat the easing curves.", short: "Launch, measure, polish.", bg: "#CBF542", rot: 2 },
+  { n: "01", title: "Discover", body: "Goals, users, constraints. I ask too many questions on purpose.", short: "Goals, users, constraints.", bg: "#FF9ED8", rot: -1.5, when: "WEEK 1", tags: ["Kickoff", "Audit", "User notes"] },
+  { n: "02", title: "Design", body: "Flows to hi-fi in Figma, with motion prototyped early — not bolted on.", short: "Hi-fi + motion prototypes.", bg: "#FFDB57", rot: 1.5, when: "WEEK 2–3", tags: ["Flows", "Hi-fi", "Motion protos"] },
+  { n: "03", title: "Build", body: "Component-first code that matches the file pixel for pixel.", short: "Component-first code.", bg: "#BFE3FF", rot: -1, when: "WEEK 3–5", tags: ["React + TS", "Tokens", "Components"] },
+  { n: "04", title: "Ship & polish", body: "Launch, measure, then sweat the easing curves.", short: "Launch, measure, polish.", bg: "#CBF542", rot: 1, when: "WEEK 6 →", tags: ["Launch", "Analytics", "Easing pass"] },
 ];
 
 export const toolbox = [

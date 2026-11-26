@@ -37,7 +37,7 @@ Counters (`[N]` placeholders) start animating automatically once you put a real 
 | M04 word fill | `components/motion/WordFill.tsx` |
 | M05 card stack | `components/home/SelectedWork.tsx` |
 | M06 service sweep + preview | `components/home/Services.tsx` |
-| M07 pinned horizontal | `components/home/Process.tsx` |
+| M07 process pipeline (wire scrub + stations light up) | `components/home/Process.tsx` |
 | M08 bento pop / counters / chips | `components/home/AboutBento.tsx`, `motion/Counter.tsx` |
 | M09 / L03 tiles play on hover | `components/playground/ExperimentTile.tsx` |
 | M10 footer curtain + magnet | `components/layout/Footers.tsx`, `motion/Magnetic.tsx` |
