@@ -15,18 +15,28 @@ export function WordFill({ children, className = "", as: Tag = "p" }: { children
     () => {
       if (prefersReducedMotion() || !ref.current) return;
       const items = ref.current.querySelectorAll<HTMLElement>("[data-wf]");
-      gsap.set(items, { color: "#C3C2BC" });
+      // fill is a 0→1 custom prop mixed in CSS, so it follows the theme
+      items.forEach((el) => {
+        el.style.setProperty("--wf", "0");
+        el.style.color = "color-mix(in srgb, var(--color-ink) calc(var(--wf) * 100%), var(--color-ghost))";
+      });
       const tl = gsap.timeline({
         scrollTrigger: { trigger: ref.current, start: "top 80%", end: "bottom 40%", scrub: true },
       });
       items.forEach((el, i) => {
         if (el.dataset.wf === "pop") {
-          tl.fromTo(el, { scale: 0.4, opacity: 0.3 }, { scale: 1, opacity: 1, color: "#15151A", ease: "back.out(2)", duration: 1 }, i * 0.5);
+          tl.fromTo(el, { scale: 0.4, opacity: 0.3 }, { scale: 1, opacity: 1, "--wf": 1, ease: "back.out(2)", duration: 1 }, i * 0.5);
         } else {
-          tl.to(el, { color: "#15151A", duration: 0.6, ease: "none" }, i * 0.5);
+          tl.to(el, { "--wf": 1, duration: 0.6, ease: "none" }, i * 0.5);
         }
       });
-      return () => ScrollTrigger.getAll().forEach((t) => t.trigger === ref.current && t.kill());
+      return () => {
+        items.forEach((el) => {
+          el.style.removeProperty("--wf");
+          el.style.color = "";
+        });
+        ScrollTrigger.getAll().forEach((t) => t.trigger === ref.current && t.kill());
+      };
     },
     { scope: ref },
   );

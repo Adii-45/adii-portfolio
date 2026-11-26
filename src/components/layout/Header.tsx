@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { TLink } from "@/components/motion/PageTransition";
 import { Availability, LogoMark } from "@/components/ui/bits";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ChevronDown, Close, Sparkle } from "@/components/ui/icons";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { nav, extLink, site } from "@/content/site";
@@ -266,18 +267,20 @@ export function Header() {
             </TLink>
           </nav>
 
-          <Availability className="hidden lg:flex" />
-
-          <button
-            type="button"
-            aria-label="Open menu"
-            aria-expanded={open}
-            onClick={() => setOpen(true)}
-            className="bd flex size-12 flex-col items-center justify-center gap-[5px] rounded-full bg-lime md:hidden"
-          >
-            <span className="block h-[2px] w-[18px] bg-ink" />
-            <span className="block h-[2px] w-[18px] bg-ink" />
-          </button>
+          <div className="flex items-center gap-2 lg:gap-[14px]">
+            <Availability className="hidden lg:flex" />
+            <ThemeToggle />
+            <button
+              type="button"
+              aria-label="Open menu"
+              aria-expanded={open}
+              onClick={() => setOpen(true)}
+              className="bd flex size-12 flex-col items-center justify-center gap-[5px] rounded-full bg-lime md:hidden"
+            >
+              <span className="block h-[2px] w-[18px] bg-ink" />
+              <span className="block h-[2px] w-[18px] bg-ink" />
+            </button>
+          </div>
         </div>
       </header>
       <MobileMenu open={open} onClose={() => setOpen(false)} isActive={isActive} />
@@ -312,6 +315,8 @@ function MobileMenu({ open, onClose, isActive }: { open: boolean; onClose: () =>
               {site.handle}
               <span className="text-lime">.</span>
             </span>
+            <div className="flex items-center gap-2">
+            <ThemeToggle className="md:!h-12 md:!w-[88px]" />
             <button
               type="button"
               aria-label="Close menu"
@@ -320,6 +325,7 @@ function MobileMenu({ open, onClose, isActive }: { open: boolean; onClose: () =>
             >
               <Close />
             </button>
+            </div>
           </div>
           <nav aria-label="Mobile" className="flex flex-col gap-1 px-4 pt-8">
             {nav.map((item, i) => (

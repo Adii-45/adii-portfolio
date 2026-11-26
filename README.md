@@ -48,6 +48,7 @@ Counters (`[N]` placeholders) start animating automatically once you put a real 
 | W00 work hub (/work: three doors + everything) | `components/work/WorkHub.tsx` |
 | W01–W04 (/work/design, /work/dev) | `components/work/WorkIndex.tsx` (`TrackIndex`) |
 | N01 nav “Work ▾” dropdown | `components/layout/Header.tsx` (`WorkMenu`) |
+| N02 theme toggle (icon spin + circular reveal) | `components/ui/ThemeToggle.tsx` |
 | C01–C06 | `components/case/CaseParts.tsx` |
 | L01–L04 | `components/playground/PlaygroundParts.tsx` |
 | A01–A05 | `components/about/AboutParts.tsx` |
@@ -56,3 +57,17 @@ Counters (`[N]` placeholders) start animating automatically once you put a real 
 | O01–O05 (/open-source) | `components/oss/OssParts.tsx` |
 
 `prefers-reduced-motion` turns off Lenis, marquees, parallax, pins, the cursor, trail and confetti; reveals fall back to short fades.
+
+## Dark theme
+
+Light is the original design and is untouched. Dark is opt-in via the round toggle in the header
+(defaults to light for new visitors, remembered in `localStorage.theme`, applied before paint by
+`themeScript` in `app/layout.tsx`).
+
+How it works (`app/globals.css`, "Dark theme" block): neutral tokens flip dark, and every tinted
+surface — lime, butter, bubblegum, sky, mint, lilac, tangerine, blue, whether set by class or inline
+style — resets the tokens back to light values, so things sitting on a tint keep ink text and ink
+outlines. Ink pills flip to paper; ink blocks become dark islands. To keep a new component correct
+in dark, use the existing token classes (`text-ink`, `bg-white`, `bd`, `text-muted`…) rather than raw hex.
+
+The matching artboards are on the canvas, to the right of the light ones (`Dark*.dc.html`).

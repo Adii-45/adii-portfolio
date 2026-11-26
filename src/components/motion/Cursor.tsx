@@ -82,9 +82,9 @@ export function Cursor() {
           marginLeft: -size / 2,
           marginTop: -size / 2,
           transition: "width .35s cubic-bezier(.34,1.56,.64,1), height .35s cubic-bezier(.34,1.56,.64,1), margin .35s cubic-bezier(.34,1.56,.64,1), background-color .2s",
-          background: mode === "label" ? (isDrag ? "#CBF542" : "#15151A") : mode === "ring" ? "transparent" : "#FFFFFF",
+          background: mode === "label" ? (isDrag ? "#CBF542" : "var(--cursor-bg, #15151A)") : mode === "ring" ? "transparent" : "#FFFFFF",
           border: mode === "ring" ? "1.5px solid #FFFFFF" : mode === "label" && isDrag ? "1.5px solid #15151A" : "none",
-          color: isDrag ? "#15151A" : "#FFFFFF",
+          color: isDrag ? "#15151A" : "var(--cursor-fg, #FFFFFF)",
           mixBlendMode: mode === "label" ? "normal" : "difference",
         }}
       >

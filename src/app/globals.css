@@ -94,7 +94,7 @@ html.has-cursor textarea {
 
 /* ───────────────────────── Utilities ───────────────────────── */
 @utility bd {
-  border: 1.5px solid var(--color-ink);
+  border: 1.5px solid var(--color-bd, var(--color-ink));
 }
 @utility wrap {
   max-width: 1440px;
@@ -256,7 +256,7 @@ html.is-loading .ltr {
 @media (hover: hover) {
   .oss-row:hover { padding-left: 12px; }
   .oss-row:hover .arr { transform: rotate(45deg); }
-  .oss-row[data-fill]:hover { background: #fff; padding-left: 20px; }
+  .oss-row[data-fill]:hover { background: var(--surface, #fff); padding-left: 20px; }
 }
 
 /* M09 / L03 · playground tiles play on hover, paused otherwise */
@@ -325,6 +325,161 @@ html.is-loading .ltr {
   outline: none;
   border-color: var(--color-blue);
   box-shadow: 4px 4px 0 var(--color-blue);
+}
+
+
+/* ───────────────────────── Dark theme ─────────────────────────
+ * Light is untouched. In dark, neutral surfaces go near-black and every tint
+ * stays a "sticker": a tinted surface resets the tokens to their light values,
+ * so whatever sits on it keeps ink text + ink outlines. Ink pills flip to
+ * paper; ink blocks become islands. Same idea as the dark artboards on the canvas.
+ */
+@layer base {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-ink: #f6f5f1;
+    --color-muted: #9c9ca6;
+    --color-ghost: #4e4e58;
+    --color-line: #2a2a32;
+    --color-stone: #26262e;
+    --color-blue: #8597ff;
+    --color-periwinkle: #dce2ff;
+    --color-bd: #3b3b45;
+    --surface: #1a1a21;
+    --page: #0e0e12;
+    --shadow-c: #f6f5f1;
+    --pill-ink: #f6f5f1;
+    --pill-fg: #15151a;
+    --pill-lime: #3050ff;
+    --isl-ink: #15151b;
+    --cursor-bg: #f6f5f1;
+    --cursor-fg: #15151a;
+  }
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    background: #0e0e12;
+  }
+
+  /* sticker surfaces → light tokens inside */
+  [data-theme="dark"] :is(.bg-lime, .bg-butter, .bg-bubblegum, .bg-sky, .bg-mint, .bg-lilac, .bg-tangerine, .bg-blue, .bg-white\/70),
+  [data-theme="dark"] [style*="background:#CBF542" i],
+  [data-theme="dark"] [style*="background: rgb(203, 245, 66)"],
+  [data-theme="dark"] [style*="background-color: rgb(203, 245, 66)"],
+  [data-theme="dark"] [style*="background:#FFDB57" i],
+  [data-theme="dark"] [style*="background: rgb(255, 219, 87)"],
+  [data-theme="dark"] [style*="background-color: rgb(255, 219, 87)"],
+  [data-theme="dark"] [style*="background:#FF9ED8" i],
+  [data-theme="dark"] [style*="background: rgb(255, 158, 216)"],
+  [data-theme="dark"] [style*="background-color: rgb(255, 158, 216)"],
+  [data-theme="dark"] [style*="background:#BFE3FF" i],
+  [data-theme="dark"] [style*="background: rgb(191, 227, 255)"],
+  [data-theme="dark"] [style*="background-color: rgb(191, 227, 255)"],
+  [data-theme="dark"] [style*="background:#BDF2DA" i],
+  [data-theme="dark"] [style*="background: rgb(189, 242, 218)"],
+  [data-theme="dark"] [style*="background-color: rgb(189, 242, 218)"],
+  [data-theme="dark"] [style*="background:#D9CCFF" i],
+  [data-theme="dark"] [style*="background: rgb(217, 204, 255)"],
+  [data-theme="dark"] [style*="background-color: rgb(217, 204, 255)"],
+  [data-theme="dark"] [style*="background:#FF6A2B" i],
+  [data-theme="dark"] [style*="background: rgb(255, 106, 43)"],
+  [data-theme="dark"] [style*="background-color: rgb(255, 106, 43)"],
+  [data-theme="dark"] [style*="background:#3050FF" i],
+  [data-theme="dark"] [style*="background: rgb(48, 80, 255)"],
+  [data-theme="dark"] [style*="background-color: rgb(48, 80, 255)"],
+  [data-theme="dark"] [style*="background:#FF5FB8" i],
+  [data-theme="dark"] [style*="background: rgb(255, 95, 184)"],
+  [data-theme="dark"] [style*="background-color: rgb(255, 95, 184)"] {
+    --color-ink: #15151a;
+    --color-muted: #5a5a63;
+    --color-ghost: #c3c2bc;
+    --color-line: #d6d5cf;
+    --color-stone: #edece6;
+    --color-blue: #3050ff;
+    --color-bd: #15151a;
+    --surface: #ffffff;
+    --page: #f6f5f1;
+    --pill-ink: #15151a;
+    --pill-fg: #ffffff;
+    --pill-lime: #cbf542;
+    --isl-ink: #15151a;
+  }
+  [data-theme="dark"] :where(.bg-lime, .bg-butter, .bg-bubblegum, .bg-sky, .bg-mint, .bg-lilac, .bg-tangerine, .bg-blue, .bg-white\/70) {
+    color: var(--color-ink);
+  }
+  [data-theme="dark"] [style*="background:#CBF542" i],
+  [data-theme="dark"] [style*="background: rgb(203, 245, 66)"],
+  [data-theme="dark"] [style*="background:#FFDB57" i],
+  [data-theme="dark"] [style*="background: rgb(255, 219, 87)"],
+  [data-theme="dark"] [style*="background:#FF9ED8" i],
+  [data-theme="dark"] [style*="background: rgb(255, 158, 216)"],
+  [data-theme="dark"] [style*="background:#BFE3FF" i],
+  [data-theme="dark"] [style*="background: rgb(191, 227, 255)"],
+  [data-theme="dark"] [style*="background:#BDF2DA" i],
+  [data-theme="dark"] [style*="background: rgb(189, 242, 218)"],
+  [data-theme="dark"] [style*="background:#D9CCFF" i],
+  [data-theme="dark"] [style*="background: rgb(217, 204, 255)"],
+  [data-theme="dark"] [style*="background:#FF6A2B" i],
+  [data-theme="dark"] [style*="background: rgb(255, 106, 43)"],
+  [data-theme="dark"] [style*="background:#3050FF" i],
+  [data-theme="dark"] [style*="background: rgb(48, 80, 255)"],
+  [data-theme="dark"] [style*="background:#FF5FB8" i],
+  [data-theme="dark"] [style*="background: rgb(255, 95, 184)"] {
+    color: var(--color-ink);
+  }
+  /* shadows are drawn on the parent: only children of a sticker go ink */
+  [data-theme="dark"] :is(.bg-lime, .bg-butter, .bg-bubblegum, .bg-sky, .bg-mint, .bg-lilac, .bg-tangerine, .bg-blue) * {
+    --shadow-c: #15151a;
+  }
+
+  /* ink pills flip to paper; ink blocks are dark islands */
+  [data-theme="dark"] .bg-ink.rounded-full {
+    --color-ink: var(--pill-ink);
+    --color-white: var(--pill-fg);
+    --color-paper: var(--pill-fg);
+  }
+  [data-theme="dark"] .bg-ink:not(.rounded-full),
+  [data-theme="dark"] [style*="background:#15151A" i],
+  [data-theme="dark"] [style*="background: rgb(21, 21, 26)"],
+  [data-theme="dark"] [style*="background-color: rgb(21, 21, 26)"],
+  [data-theme="dark"] [style*="background:#1D1D23" i],
+  [data-theme="dark"] [style*="background: rgb(29, 29, 35)"],
+  [data-theme="dark"] [style*="background-color: rgb(29, 29, 35)"],
+  [data-theme="dark"] [style*="background:#22222A" i],
+  [data-theme="dark"] [style*="background: rgb(34, 34, 42)"],
+  [data-theme="dark"] [style*="background-color: rgb(34, 34, 42)"],
+  [data-theme="dark"] [style*="background:#24242B" i],
+  [data-theme="dark"] [style*="background: rgb(36, 36, 43)"],
+  [data-theme="dark"] [style*="background-color: rgb(36, 36, 43)"] {
+    --color-ink: var(--isl-ink);
+    --color-white: #ffffff;
+    --color-paper: #f6f5f1;
+    --surface: #ffffff;
+  }
+}
+
+@layer utilities {
+  [data-theme="dark"] .bg-white { background-color: var(--surface); }
+  [data-theme="dark"] [style*="background:#FFFFFF" i],
+  [data-theme="dark"] [style*="background: rgb(255, 255, 255)"] { background: var(--surface) !important; }
+  [data-theme="dark"] .bg-paper,
+  [data-theme="dark"] .hover\:bg-paper:hover { background-color: var(--page); }
+  [data-theme="dark"] .border-ink { border-color: var(--color-bd); }
+  [data-theme="dark"] .bg-ink.rounded-full .text-lime { color: var(--pill-lime); }
+  [data-theme="dark"] .bg-ink.rounded-full ~ .text-white { color: var(--pill-fg); }
+  [data-theme="dark"] .dk-line { background-color: var(--color-bd); }
+  [data-theme="dark"] [class*="_0_#15151A]"] { --tw-shadow-color: var(--shadow-c); }
+  [data-theme="dark"] [stroke="#15151A" i] { stroke: var(--color-ink); }
+  [data-theme="dark"] [fill="#15151A" i] { fill: var(--color-ink); }
+}
+
+/* availability dot reads on black */
+[data-theme="dark"] .dot-pulse { background-color: #8597ff; }
+
+/* theme switch: circular reveal from the toggle (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* ───────────────────────── Reduced motion ───────────────────────── */

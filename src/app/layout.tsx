@@ -7,6 +7,7 @@ import { Cursor } from "@/components/motion/Cursor";
 import { Preloader, preloadScript } from "@/components/motion/Preloader";
 import { Header } from "@/components/layout/Header";
 import { site } from "@/content/site";
+import { themeScript } from "@/components/ui/ThemeToggle";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bricolage.variable} ${caveat.variable} ${fragment.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: preloadScript }} />
       </head>
       <body>

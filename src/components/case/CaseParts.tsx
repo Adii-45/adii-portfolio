@@ -108,7 +108,7 @@ export function ChapterNav({ readTime }: { readTime: string }) {
 
   return (
     <nav aria-label="Chapters" className="relative flex flex-col gap-1 pl-[18px] lg:sticky lg:top-24">
-      <span aria-hidden="true" className="absolute bottom-8 left-0 top-0 w-[1.5px] bg-ink" />
+      <span aria-hidden="true" className="dk-line absolute bottom-8 left-0 top-0 w-[1.5px] bg-ink" />
       <span aria-hidden="true" className="absolute left-[-1px] top-0 w-[3.5px] origin-top bg-blue" style={{ height: "calc(100% - 32px)", transform: `scaleY(${progress})` }} />
       <motion.span
         aria-hidden="true"
