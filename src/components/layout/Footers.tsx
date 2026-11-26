@@ -54,14 +54,15 @@ export function HomeFooter() {
             <br className="hidden md:block" /> something <span className="font-hand font-bold tracking-[-0.01em] text-lime">loud.</span>
           </h2>
           <Magnetic className="max-md:w-full">
-            <a
-              href={site.emailHref}
+            <TLink
+              href="/contact"
+              label="Contact"
               data-cursor="Say hi"
               className="bd flex items-center justify-center gap-2 rounded-full bg-lime text-[20px] font-extrabold tracking-[-0.02em] text-ink no-underline max-md:w-full max-md:p-[18px] md:size-[200px] md:flex-col md:text-[28px] lg:size-[220px]"
             >
               Say hi
               <ArrowUpRight size={30} stroke="#15151A" className="max-md:size-5" />
-            </a>
+            </TLink>
           </Magnetic>
         </div>
         <div className="mt-12 flex flex-wrap justify-between gap-8 border-t-[1.5px] border-white/45 pt-7 md:mt-20">
