@@ -498,3 +498,7 @@ html.is-loading .ltr {
   }
   .ltr { animation: none !important; opacity: 1; transform: none; }
 }
+
+/* M12 · preloader paints from the server HTML; hidden unless the head script flagged it */
+.preloader { display: none; }
+html.is-loading .preloader { display: flex; }
