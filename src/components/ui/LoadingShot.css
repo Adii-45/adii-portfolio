@@ -1,0 +1,102 @@
+/* ───────────────────────── Loading screenshots (LoadingShot) ─────────────────────────
+ * The <img> is never hidden (no opacity:0 / clip on it) — Chrome's native lazy-loading
+ * won't fetch an image it considers invisible. Instead an opaque skeleton sits on top
+ * and wipes away top → bottom once the image has loaded and is on screen.
+ */
+.lshot {
+  --sk-bg: #f7f6f2;
+  --sk: #e9e8e1;
+  --sk-card: #efeee8;
+  --sk-shine: rgb(255 255 255 / 0.65);
+}
+.lshot[data-tone="dark"] {
+  --sk-bg: #121216;
+  --sk: #24242c;
+  --sk-card: #1b1b21;
+  --sk-shine: rgb(255 255 255 / 0.07);
+}
+.lshot-img {
+  transform: scale(1.07);
+  filter: blur(12px) saturate(0.7);
+  transition:
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) var(--d),
+    filter 1s ease var(--d);
+}
+.lshot[data-shown] .lshot-img { transform: none; filter: none; }
+.lshot-sk {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--sk-bg);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--d);
+}
+.lshot[data-shown] .lshot-sk { clip-path: inset(100% 0 0 0); }
+.lshot-sk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, var(--sk-shine) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: lshotSweep 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.lshot-b {
+  position: absolute;
+  border-radius: 6px;
+  background: var(--sk);
+  animation: lshotPulse 1.5s ease-in-out infinite;
+}
+.lshot-pill { border-radius: 999px; }
+.lshot-card { border-radius: 10px; background: var(--sk-card); border: 1.5px solid var(--sk); animation: none; }
+.lshot-accent { background: color-mix(in srgb, var(--color-blue) 28%, var(--sk)); }
+.lshot-chip {
+  position: absolute;
+  left: 4%;
+  bottom: 6%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+.lshot-caret {
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  background: var(--color-lime);
+  animation: blink 1s steps(1) infinite;
+}
+.lshot-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  height: 2px;
+  background: var(--color-lime);
+  box-shadow: 0 0 14px 3px rgb(203 245 66 / 0.6);
+  opacity: 0;
+  pointer-events: none;
+}
+.lshot[data-shown] .lshot-scan { animation: lshotScan 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--d) both; }
+@keyframes lshotSweep { to { transform: translateX(100%); } }
+@keyframes lshotPulse { 50% { opacity: 0.6; } }
+@keyframes lshotScan {
+  0% { top: 0; opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lshot-img { transform: none; filter: none; }
+  .lshot-sk { clip-path: none; transition: opacity 0.3s ease; }
+  .lshot[data-shown] .lshot-sk { clip-path: none; opacity: 0; }
+  .lshot-scan { display: none; }
+  .lshot-sk::after, .lshot-b { animation: none; }
+}

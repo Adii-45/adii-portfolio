@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { Project, ShotKind } from "@/content/projects";
 import { Sparkle } from "./icons";
+import { LoadingShot, type ShotTone } from "./LoadingShot";
 
 /**
  * The illustrated cover placeholders from the design (browser, blob, code,
@@ -111,6 +111,51 @@ export function ShotArt({ kind, size = "lg", rich, codeLine }: { kind: ShotKind;
   }
 }
 
+/** A real screenshot inside the same white browser frame the placeholders use, with a designed loading state. */
+export function FramedShot({
+  src,
+  alt,
+  size = "lg",
+  sizes,
+  priority,
+  tone,
+  delay,
+  objectPosition,
+}: {
+  src: string;
+  alt: string;
+  size?: Size;
+  sizes?: string;
+  priority?: boolean;
+  tone?: ShotTone;
+  delay?: number;
+  objectPosition?: string;
+}) {
+  const inset = size === "sm" ? "14px 14px -10px 14px" : size === "md" ? "20px 20px -14px 20px" : "24px 24px -16px 24px";
+  const dot = size === "sm" ? "size-[7px]" : "size-[9px]";
+  return (
+    <div className="shot-inner bd absolute flex flex-col overflow-hidden rounded-[14px] bg-white" style={{ inset }}>
+      <div className={`flex shrink-0 gap-[5px] border-b-[1.5px] border-ink ${size === "sm" ? "px-2 py-[6px]" : "px-3 py-[9px]"}`}>
+        <span className={`${dot} rounded-full bg-tangerine`} />
+        <span className={`${dot} rounded-full bg-butter`} />
+        <span className={`${dot} rounded-full bg-lime`} />
+      </div>
+      <div className="relative min-h-0 flex-1">
+        <LoadingShot
+          src={src}
+          alt={alt}
+          sizes={sizes ?? "(min-width: 1200px) 50vw, 100vw"}
+          priority={priority}
+          tone={tone}
+          delay={delay}
+          detail={size === "sm" ? "lite" : "full"}
+          objectPosition={objectPosition}
+        />
+      </div>
+    </div>
+  );
+}
+
 export function ProjectShot({
   project,
   size = "lg",
@@ -119,19 +164,22 @@ export function ProjectShot({
   rich,
   codeLine,
   label,
+  revealDelay,
 }: {
-  project: Pick<Project, "kind" | "shot" | "cover" | "name">;
+  project: Pick<Project, "kind" | "shot" | "cover" | "name" | "tone" | "coverFocus">;
   size?: Size;
   className?: string;
   style?: React.CSSProperties;
   rich?: boolean;
   codeLine?: string;
   label?: string;
+  /** ms delay for the screenshot reveal (grid stagger) */
+  revealDelay?: number;
 }) {
   return (
     <div className={`shot bd relative flex items-center justify-center overflow-hidden ${className}`} style={{ background: project.shot, ...style }}>
       {project.cover ? (
-        <Image src={project.cover} alt={`${project.name} cover`} fill sizes="(min-width: 1200px) 60vw, 100vw" className="object-cover" />
+        <FramedShot src={project.cover} alt={`${project.name} — screenshot`} size={size} tone={project.tone} delay={revealDelay} objectPosition={project.coverFocus} />
       ) : (
         <ShotArt kind={project.kind} size={size} rich={rich} codeLine={codeLine} />
       )}

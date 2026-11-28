@@ -7,7 +7,7 @@ import { ProjectShot } from "@/components/ui/ProjectShot";
 import { MetaRow, RiseLine } from "@/components/ui/bits";
 import { ArrowRight } from "@/components/ui/icons";
 import { IndexList, StepCount } from "@/components/work/WorkIndex";
-import { projects, trackProjects, tracks, type Track } from "@/content/projects";
+import { byNewest, projects, trackProjects, tracks, type Track } from "@/content/projects";
 import { ossStats, otel } from "@/content/opensource";
 
 const merged = ossStats[0].value;
@@ -77,7 +77,7 @@ function trackDoor(t: Track, n: string) {
 
 /** /work — W00 hub: three doors (Design · Dev · Open source) + everything in one index. */
 export function WorkHub() {
-  const all = [...projects].sort((a, b) => Number(b.no) - Number(a.no));
+  const all = [...projects].sort(byNewest);
   return (
     <>
       <section className="wrap relative pb-10 pt-0 md:pb-14 md:pt-2 lg:pb-16 lg:pt-6">

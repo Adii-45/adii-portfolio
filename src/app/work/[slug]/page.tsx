@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { TLink } from "@/components/motion/PageTransition";
 import { BottomBar } from "@/components/layout/Footers";
 import { RiseLine } from "@/components/ui/bits";
-import { ChapterNav, Cover, DragGallery, NextProject, Results, SystemBuild } from "@/components/case/CaseParts";
+import { ChapterNav, Cover, NextProject, ProcessGallery, Results, SystemBuild } from "@/components/case/CaseParts";
 import { getNextProject, getProject, projects, trackProjects, tracks } from "@/content/projects";
 
 export function generateStaticParams() {
@@ -49,21 +49,33 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <span>
             (C) {tracks[project.track].title.toUpperCase()} {String(index).padStart(2, "0")} / {siblings.length}
           </span>
-          <span className="hidden md:inline">{project.discipline.toUpperCase()} · FRONT-END</span>
+          <span className="hidden md:inline">{project.discipline.toUpperCase()} · {project.type.toUpperCase()}</span>
           <span className="hidden md:inline">{project.year}</span>
         </div>
         <h1 className="mb-0 mt-6 text-[clamp(64px,12vw,190px)] font-extrabold leading-[0.84] tracking-[-0.055em] md:mt-9">
-          <RiseLine>
-            <span className="ltr">{line1}</span>
-          </RiseLine>
-          <RiseLine>
-            <span className="ltr" style={{ animationDelay: ".1s" }}>
-              {line2}
-            </span>{" "}
-            <span className="ltr align-middle" style={{ animationDelay: ".2s" }}>
-              <span className="wiggle inline-block font-hand text-[0.4em] tracking-normal text-blue">{project.hook}</span>
-            </span>
-          </RiseLine>
+          {line2 ? (
+            <>
+              <RiseLine>
+                <span className="ltr">{line1}</span>
+              </RiseLine>
+              <RiseLine>
+                <span className="ltr" style={{ animationDelay: ".1s" }}>
+                  {line2}
+                </span>{" "}
+                <span className="ltr align-middle" style={{ animationDelay: ".2s" }}>
+                  <span className="wiggle inline-block font-hand text-[0.4em] tracking-normal text-blue">{project.hook}</span>
+                </span>
+              </RiseLine>
+            </>
+          ) : (
+            /* one-word names: keep the hook on the same line instead of orphaning it */
+            <RiseLine>
+              <span className="ltr">{line1}</span>{" "}
+              <span className="ltr align-middle" style={{ animationDelay: ".15s" }}>
+                <span className="wiggle inline-block font-hand text-[0.3em] tracking-normal text-blue">{project.hook}</span>
+              </span>
+            </RiseLine>
+          )}
         </h1>
         <div className="mt-8 grid grid-cols-2 gap-4 border-t-[1.5px] border-ink pt-5 md:mt-12 md:grid-cols-4">
           {info.map((i) => (
@@ -73,6 +85,20 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </div>
           ))}
         </div>
+        {(project.live || project.repo) && (
+          <div className="mt-6 flex flex-wrap gap-[10px]">
+            {project.live && (
+              <a href={project.live} target="_blank" rel="noreferrer" className="rounded-full bg-ink px-5 py-3 text-[15px] font-bold text-paper no-underline transition-colors hover:bg-blue">
+                Visit live site ↗
+              </a>
+            )}
+            {project.repo && (
+              <a href={project.repo} target="_blank" rel="noreferrer" className="bd rounded-full bg-white px-5 py-3 text-[15px] font-bold text-ink no-underline transition-colors hover:bg-lime">
+                Source on GitHub ↗
+              </a>
+            )}
+          </div>
+        )}
       </section>
 
       <Cover project={project} />
@@ -100,7 +126,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      <DragGallery />
+      <ProcessGallery shots={project.gallery} label={project.processLabel} bg={project.shot} tone={project.tone} />
       <SystemBuild project={project} />
       <Results project={project} />
       <NextProject next={next} index={nextIndex} total={siblings.length} />

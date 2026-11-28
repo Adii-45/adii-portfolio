@@ -6,7 +6,7 @@ import { TLink } from "@/components/motion/PageTransition";
 import { ProjectShot } from "@/components/ui/ProjectShot";
 import { ArrowRight, ArrowUpRight, GridIcon, ListIcon, Sparkle } from "@/components/ui/icons";
 import { MetaRow, RiseLine } from "@/components/ui/bits";
-import { trackProjects, tracks, type Project, type Track } from "@/content/projects";
+import { byNewest, trackProjects, tracks, type Project, type Track } from "@/content/projects";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -36,21 +36,38 @@ export function StepCount({ to }: { to: number }) {
 }
 
 /** Desktop/tablet grid spans from the design (only for the curated "All" view). */
-function spanFor(i: number, all: boolean) {
-  if (!all) return { col: "", h: "md:h-[240px] lg:h-[280px]" };
-  const layout = [
+const SMALL = { col: "", h: "md:h-[240px] lg:h-[280px]" };
+/** Curated "All" grids, keyed by card count, so every row fills on tablet (2 cols) and desktop (3 cols). */
+const LAYOUTS: Record<number, { col: string; h: string }[]> = {
+  6: [
     { col: "md:col-span-2", h: "md:h-[340px] lg:h-[400px]" },
     { col: "", h: "md:h-[240px] lg:h-[400px]" },
-    { col: "", h: "md:h-[240px] lg:h-[280px]" },
-    { col: "", h: "md:h-[240px] lg:h-[280px]" },
-    { col: "", h: "md:h-[240px] lg:h-[280px]" },
+    SMALL,
+    SMALL,
+    SMALL,
     { col: "md:col-span-2 lg:col-span-3", h: "md:h-[260px] lg:h-[300px]" },
-  ];
-  return layout[i] ?? { col: "", h: "md:h-[240px] lg:h-[280px]" };
+  ],
+  // desktop: big+small · 3 small · small+big · full width — tablet: full · pairs · full
+  8: [
+    { col: "md:col-span-2", h: "md:h-[340px] lg:h-[400px]" },
+    { col: "", h: "md:h-[240px] lg:h-[400px]" },
+    SMALL,
+    SMALL,
+    SMALL,
+    { col: "", h: "md:h-[240px] lg:h-[400px]" },
+    { col: "lg:col-span-2", h: "md:h-[240px] lg:h-[400px]" },
+    { col: "md:col-span-2 lg:col-span-3", h: "md:h-[260px] lg:h-[300px]" },
+  ],
+};
+
+/** Desktop/tablet grid spans (only for the curated "All" view). */
+function spanFor(i: number, all: boolean, count: number) {
+  if (!all) return SMALL;
+  return LAYOUTS[count]?.[i] ?? SMALL;
 }
 
-function Card({ p, i, all }: { p: Project; i: number; all: boolean }) {
-  const s = spanFor(i, all);
+function Card({ p, i, all, count }: { p: Project; i: number; all: boolean; count: number }) {
+  const s = spanFor(i, all, count);
   return (
     <motion.div
       layout
@@ -67,7 +84,7 @@ function Card({ p, i, all }: { p: Project; i: number; all: boolean }) {
         className="card bd flex h-full flex-col gap-3 rounded-[24px] p-3 text-ink no-underline md:gap-[14px] md:rounded-[28px] md:p-4 lg:gap-[18px] lg:rounded-[32px] lg:p-5"
         style={{ background: p.bg }}
       >
-        <ProjectShot project={p} size="lg" label="[cover]" className={`h-[210px] rounded-[16px] md:rounded-[18px] lg:rounded-[20px] ${s.h}`} />
+        <ProjectShot project={p} size="lg" label="[cover]" revealDelay={(i % 3) * 110} className={`h-[210px] rounded-[16px] md:rounded-[18px] lg:rounded-[20px] ${s.h}`} />
         <div className="flex items-start justify-between gap-3 max-md:items-center">
           <div>
             <div className="mb-[6px] font-mono text-[10px] md:text-[11px] lg:text-[12px]">
@@ -186,7 +203,7 @@ export function TrackIndex({ track }: { track: Track }) {
 
   const all = filter === "All";
   const grid = all ? list0 : list0.filter((p) => p.type === filter);
-  const list = [...grid].sort((a, b) => Number(b.no) - Number(a.no));
+  const list = [...grid].sort(byNewest);
 
   const pick = (f: string) => {
     setFilter(f);
@@ -284,7 +301,7 @@ export function TrackIndex({ track }: { track: Track }) {
             <motion.div layout={!reduce} className="grid grid-cols-1 gap-[14px] md:grid-cols-2 md:gap-[18px] lg:grid-cols-3 lg:gap-6">
               <AnimatePresence mode="popLayout">
                 {grid.map((p, i) => (
-                  <Card key={p.slug} p={p} i={i} all={all} />
+                  <Card key={p.slug} p={p} i={i} all={all} count={grid.length} />
                 ))}
               </AnimatePresence>
             </motion.div>
