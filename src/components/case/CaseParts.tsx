@@ -106,11 +106,13 @@ const chapters = [
 
 export function ChapterNav({ readTime }: { readTime: string }) {
   const [active, setActive] = useState("overview");
-  const [progress, setProgress] = useState(0);
+  const bar = useRef<HTMLSpanElement>(null);
   const lenis = useLenis();
 
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       const line = window.innerHeight * 0.4;
       let current = chapters[0].id;
       for (const c of chapters) {
@@ -119,11 +121,19 @@ export function ChapterNav({ readTime }: { readTime: string }) {
       }
       setActive(current);
       const doc = document.documentElement;
-      setProgress(Math.min(1, window.scrollY / Math.max(1, doc.scrollHeight - window.innerHeight)));
+      const progress = Math.min(1, window.scrollY / Math.max(1, doc.scrollHeight - window.innerHeight));
+      // written straight to the DOM so scrolling doesn't re-render the nav
+      if (bar.current) bar.current.style.transform = `scaleY(${progress})`;
     };
-    onScroll();
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const idx = chapters.findIndex((c) => c.id === active);
@@ -131,7 +141,7 @@ export function ChapterNav({ readTime }: { readTime: string }) {
   return (
     <nav aria-label="Chapters" className="relative flex flex-col gap-1 pl-[18px] lg:sticky lg:top-24">
       <span aria-hidden="true" className="dk-line absolute bottom-8 left-0 top-0 w-[1.5px] bg-ink" />
-      <span aria-hidden="true" className="absolute left-[-1px] top-0 w-[3.5px] origin-top bg-blue" style={{ height: "calc(100% - 32px)", transform: `scaleY(${progress})` }} />
+      <span ref={bar} aria-hidden="true" className="absolute left-[-1px] top-0 w-[3.5px] origin-top bg-blue" style={{ height: "calc(100% - 32px)", transform: "scaleY(0)" }} />
       <motion.span
         aria-hidden="true"
         className="absolute left-[-5px] size-[10px] rounded-full bg-blue"

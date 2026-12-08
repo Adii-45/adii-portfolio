@@ -25,7 +25,12 @@ export function SelectedWork() {
       mm.add("(min-width: 1200px)", () => {
         gsap.to("[data-feat]", {
           scale: 0.9,
-          filter: "brightness(0.94)",
+          ease: "none",
+          scrollTrigger: { trigger: "[data-stack]", start: "top top+=96", end: "bottom bottom-=20%", scrub: true },
+        });
+        // 6% black overlay = brightness(0.94), without repainting the card
+        gsap.to("[data-dim]", {
+          opacity: 0.06,
           ease: "none",
           scrollTrigger: { trigger: "[data-stack]", start: "top top+=96", end: "bottom bottom-=20%", scrub: true },
         });
@@ -68,6 +73,7 @@ export function SelectedWork() {
             className="card bd relative flex flex-col-reverse gap-3 rounded-[24px] p-3 text-ink no-underline md:flex-row md:flex-wrap md:gap-8 md:rounded-[36px] md:p-[clamp(20px,3vw,40px)]"
             style={{ background: feat.bg }}
           >
+            <span data-dim aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] bg-black opacity-0" />
             <div className="flex flex-col justify-between gap-8 md:min-h-[380px] md:flex-[1_1_320px]">
               <div className="hidden font-mono text-[13px] md:block">01 — FEATURED · {feat.year}</div>
               <div className="flex items-center justify-between gap-3 md:block">

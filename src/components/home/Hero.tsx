@@ -47,7 +47,10 @@ export function Hero() {
         </RiseLine>
         <span className="flex items-center gap-[clamp(10px,2vw,32px)] md:justify-end">
           <span className="blob relative inline-flex size-[clamp(72px,15vw,220px)] shrink-0 items-center justify-center bg-lime">
-            <CircleText id="hero-circ" text="DESIGN ✦ CODE ✦ MOTION ✦ DESIGN ✦ CODE ✦ MOTION ✦ " className="spin absolute size-[88%]" />
+            {/* spin the wrapper: rotating the <svg> itself re-runs layout every frame */}
+            <span className="spin absolute size-[88%]">
+              <CircleText id="hero-circ" text="DESIGN ✦ CODE ✦ MOTION ✦ DESIGN ✦ CODE ✦ MOTION ✦ " className="size-full" />
+            </span>
             <Sparkle size="30%" />
           </span>
           <RiseLine block={false} className="whitespace-nowrap">

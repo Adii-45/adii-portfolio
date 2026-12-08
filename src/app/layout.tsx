@@ -4,6 +4,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { PageTransitionProvider } from "@/components/motion/PageTransition";
 import { Cursor } from "@/components/motion/Cursor";
+import { PauseOffscreen } from "@/components/motion/PauseOffscreen";
 import { Preloader, preloadScript } from "@/components/motion/Preloader";
 import { Header } from "@/components/layout/Header";
 import { site } from "@/content/site";
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <main id="main">{children}</main>
             </div>
             <Cursor />
+            <PauseOffscreen />
             <Preloader />
           </PageTransitionProvider>
         </SmoothScroll>

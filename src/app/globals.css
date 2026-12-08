@@ -201,6 +201,13 @@ html.has-cursor textarea {
 .caret { animation: blink 1s steps(1) infinite; }
 .dot-pulse { animation: pulse 1.6s ease-out infinite; }
 
+/* set by PauseOffscreen */
+[data-offscreen],
+[data-offscreen]::before,
+[data-offscreen]::after {
+  animation-play-state: paused !important;
+}
+
 /* M01 · letter rise — paused while the preloader runs */
 .ltr {
   display: inline-block;

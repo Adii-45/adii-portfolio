@@ -26,7 +26,7 @@ function SparkleTrail({ host }: { host: React.RefObject<HTMLElement | null> }) {
     type P = { x: number; y: number; vx: number; vy: number; s: number; r: number; vr: number; life: number; c: string };
     const parts: P[] = [];
     let last: { x: number; y: number } | null = null;
-    let raf = 0;
+    let raf = 0; // 0 while the loop is idle
     let dpr = 1;
 
     const resize = () => {
@@ -64,6 +64,7 @@ function SparkleTrail({ host }: { host: React.RefObject<HTMLElement | null> }) {
       if (Math.hypot(x - last.x, y - last.y) > 40) {
         spawn(x, y);
         last = { x, y };
+        raf ||= requestAnimationFrame(loop);
       }
     };
 
@@ -91,9 +92,9 @@ function SparkleTrail({ host }: { host: React.RefObject<HTMLElement | null> }) {
         ctx.fill(path);
         ctx.restore();
       }
-      raf = requestAnimationFrame(loop);
+      // the clear above has already wiped the last sparkle, so it's safe to stop
+      raf = parts.length ? requestAnimationFrame(loop) : 0;
     };
-    raf = requestAnimationFrame(loop);
     h.addEventListener("pointermove", onMove);
     return () => {
       cancelAnimationFrame(raf);
