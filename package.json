@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "update:oss": "node scripts/update-oss-data.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -1,0 +1,412 @@
+{
+  "merged": 79,
+  "repositories": 23,
+  "otel": {
+    "merged": 47,
+    "issues": 19,
+    "repos": [
+      {
+        "name": "opentelemetry-ecosystem-explorer",
+        "n": 38
+      },
+      {
+        "name": "opentelemetry-collector-contrib",
+        "n": 3
+      },
+      {
+        "name": "opentelemetry-demo",
+        "n": 3
+      },
+      {
+        "name": "opentelemetry-browser",
+        "n": 1
+      },
+      {
+        "name": "opentelemetry-collector",
+        "n": 1
+      },
+      {
+        "name": "opentelemetry-python-contrib",
+        "n": 1
+      }
+    ],
+    "prs": [
+      {
+        "date": "2026-12-08",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1534,
+        "title": "feat(frontend): add Python card to the legacy homepage",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1534"
+      },
+      {
+        "date": "2026-12-05",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1460,
+        "title": "feat(frontend): add Python instrumentation catalogue (V1App)",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1460"
+      },
+      {
+        "date": "2026-12-03",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1442,
+        "title": "feat(frontend): add Python instrumentation catalogue (LegacyApp)",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1442"
+      },
+      {
+        "date": "2026-11-23",
+        "repo": "opentelemetry-python-contrib",
+        "number": 5370,
+        "title": "Fix malformed `Homepage` URL in click, asyncclick and threading instrumentation",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5370"
+      },
+      {
+        "date": "2026-11-19",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1411,
+        "title": "feat(db-builder): add Python instrumentation pipeline",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1411"
+      },
+      {
+        "date": "2026-11-09",
+        "repo": "opentelemetry-collector-contrib",
+        "number": 51268,
+        "title": "fix(processor/rollingspanlatencyprocessor): add missing display name",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/51268"
+      },
+      {
+        "date": "2026-10-21",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1257,
+        "title": "feat(semantic-conventions): automate timeline updates",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1257"
+      },
+      {
+        "date": "2026-10-09",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1215,
+        "title": "feat(semantic-conventions): formalize accepted history contract",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1215"
+      },
+      {
+        "date": "2026-10-01",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1210,
+        "title": "docs(python): update instrumentation registry documentation",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1210"
+      },
+      {
+        "date": "2026-10-01",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1205,
+        "title": "feat(python): add nightly registry update workflow",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1205"
+      },
+      {
+        "date": "2026-09-28",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1185,
+        "title": "fix(configuration): respect theme in YAML preview",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1185"
+      },
+      {
+        "date": "2026-09-28",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1099,
+        "title": "feat(python): add instrumentation watcher",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1099"
+      },
+      {
+        "date": "2026-09-20",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1092,
+        "title": "feat(collector): add internal telemetry comparison",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1092"
+      },
+      {
+        "date": "2026-09-18",
+        "repo": "opentelemetry-browser",
+        "number": 343,
+        "title": "docs: add dedicated session management guide",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-browser/pull/343"
+      },
+      {
+        "date": "2026-09-16",
+        "repo": "opentelemetry-demo",
+        "number": 3869,
+        "title": "feat: add PII emission flag and layered redaction",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-demo/pull/3869"
+      },
+      {
+        "date": "2026-09-08",
+        "repo": "opentelemetry-collector-contrib",
+        "number": 50784,
+        "title": "[chore] Add display name to Signing Processor",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/50784"
+      },
+      {
+        "date": "2026-09-07",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1067,
+        "title": "docs: define Python instrumentation registry schema",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1067"
+      },
+      {
+        "date": "2026-09-03",
+        "repo": "opentelemetry-demo",
+        "number": 3739,
+        "title": "fix(frontend): return structured checkout errors for payment failures",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-demo/pull/3739"
+      },
+      {
+        "date": "2026-09-02",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1057,
+        "title": "Update eslint-plugin-react-refresh to v0.5.5 and fix lint issues",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1057"
+      },
+      {
+        "date": "2026-09-02",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1050,
+        "title": "docs: add Python instrumentation metadata audit",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1050"
+      },
+      {
+        "date": "2026-08-27",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1024,
+        "title": "fix: respect selected version in source code link",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1024"
+      },
+      {
+        "date": "2026-08-25",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1020,
+        "title": "feat: split nightly registry update by ecosystem",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1020"
+      },
+      {
+        "date": "2026-08-24",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1018,
+        "title": "feat: extract reusable registry sync workflow",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1018"
+      },
+      {
+        "date": "2026-08-20",
+        "repo": "opentelemetry-demo",
+        "number": 3662,
+        "title": "feat(collector): add data redaction and deletion example",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-demo/pull/3662"
+      },
+      {
+        "date": "2026-08-20",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 993,
+        "title": "fix: filter non-component packages by status class",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/993"
+      },
+      {
+        "date": "2026-08-10",
+        "repo": "opentelemetry-collector",
+        "number": 15743,
+        "title": "[chore] Add missing display_name for queuebatchprocessor",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/15743"
+      },
+      {
+        "date": "2026-08-10",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 948,
+        "title": "feat(collector): add feature gates to collector detail page",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/948"
+      },
+      {
+        "date": "2026-08-01",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 925,
+        "title": "fix(collector): improve distribution information on the collector detail page",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/925"
+      },
+      {
+        "date": "2026-07-23",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 879,
+        "title": "feat(java-agent): add status filter for release comparison",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/879"
+      },
+      {
+        "date": "2026-07-20",
+        "repo": "opentelemetry-collector-contrib",
+        "number": 49722,
+        "title": "[chore] Add display names for missing collector components",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/49722"
+      },
+      {
+        "date": "2026-07-20",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 836,
+        "title": "fix(i18n): localize Java Agent instrumentation list strings",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/836"
+      },
+      {
+        "date": "2026-07-17",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 827,
+        "title": "docs: add Collector upstream metadata contributor guide",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/827"
+      },
+      {
+        "date": "2026-07-16",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 821,
+        "title": "Add Stability Level and Telemetry Signal filters to the Collector Components page",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/821"
+      },
+      {
+        "date": "2026-07-15",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 813,
+        "title": "feat(collector): add telemetry signal badges to Collector cards",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/813"
+      },
+      {
+        "date": "2026-07-14",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 807,
+        "title": "fix(telemetry): prevent stale when condition in comparison results",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/807"
+      },
+      {
+        "date": "2026-07-10",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 770,
+        "title": "fix(collector): localize Collector landing page content",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/770"
+      },
+      {
+        "date": "2026-07-09",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 782,
+        "title": "fix(collector): prevent infinite loading on Collector detail page",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/782"
+      },
+      {
+        "date": "2026-07-02",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 766,
+        "title": "fix(javaagent): prevent false \"No README found\" flash on initial render",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/766"
+      },
+      {
+        "date": "2026-07-02",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 756,
+        "title": "feat(about): add ecosystem coverage statistics",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/756"
+      },
+      {
+        "date": "2026-06-30",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 755,
+        "title": "fix(workflows): add js instrumentation watcher to nightly registry update",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/755"
+      },
+      {
+        "date": "2026-06-30",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 748,
+        "title": "fix(java-agent): add telemetry when-condition corrections",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/748"
+      },
+      {
+        "date": "2026-06-28",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 735,
+        "title": "fix(java-agent): collapse cross-condition telemetry moves into a single changed entry",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/735"
+      },
+      {
+        "date": "2026-06-25",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 728,
+        "title": "fix(telemetry): prevent inverted comparison results for oldest version",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/728"
+      },
+      {
+        "date": "2026-06-23",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 712,
+        "title": "fix(config-builder): Improve instrumentation toggle UX and state clarity",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/712"
+      },
+      {
+        "date": "2026-06-22",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 723,
+        "title": "fix: use route parameter as telemetry comparison identifier",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/723"
+      },
+      {
+        "date": "2026-06-18",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 709,
+        "title": "feat(explorer): add theme toggle to current Explorer experience",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/709"
+      },
+      {
+        "date": "2026-06-18",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 701,
+        "title": "Improve light mode visual hierarchy and UI consistency across the Explorer",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/701"
+      }
+    ]
+  }
+}
