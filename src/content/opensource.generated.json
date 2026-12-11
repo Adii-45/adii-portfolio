@@ -32,6 +32,14 @@
     ],
     "prs": [
       {
+        "date": "2026-12-11",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1553,
+        "title": "feat(python): add display_name from README titles",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1553"
+      },
+      {
         "date": "2026-12-08",
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1534,
