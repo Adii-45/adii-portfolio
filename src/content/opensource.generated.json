@@ -32,6 +32,14 @@
     ],
     "prs": [
       {
+        "date": "2026-12-15",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1591,
+        "title": "feat(python): show display names in the LegacyApp catalogue",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1591"
+      },
+      {
         "date": "2026-12-14",
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1553,
