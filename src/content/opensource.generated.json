@@ -32,6 +32,14 @@
     ],
     "prs": [
       {
+        "date": "2026-12-19",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1631,
+        "title": "fix(v1): set page titles on Collector list, detail and diff pages",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1631"
+      },
+      {
         "date": "2026-12-15",
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1591,
