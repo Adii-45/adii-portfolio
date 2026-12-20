@@ -1,13 +1,13 @@
 {
-  "merged": 80,
+  "merged": 81,
   "repositories": 23,
   "otel": {
-    "merged": 48,
+    "merged": 49,
     "issues": 19,
     "repos": [
       {
         "name": "opentelemetry-ecosystem-explorer",
-        "n": 39
+        "n": 40
       },
       {
         "name": "opentelemetry-collector-contrib",
@@ -36,7 +36,7 @@
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1631,
         "title": "fix(v1): set page titles on Collector list, detail and diff pages",
-        "status": "open",
+        "status": "merged",
         "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1631"
       },
       {
