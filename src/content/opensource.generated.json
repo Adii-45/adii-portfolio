@@ -32,6 +32,14 @@
     ],
     "prs": [
       {
+        "date": "2026-12-21",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1647,
+        "title": "feat(v1): show distribution availability on collector detail page",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1647"
+      },
+      {
         "date": "2026-12-19",
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1631,
