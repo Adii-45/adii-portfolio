@@ -1,13 +1,13 @@
 {
-  "merged": 81,
+  "merged": 82,
   "repositories": 23,
   "otel": {
-    "merged": 49,
+    "merged": 50,
     "issues": 19,
     "repos": [
       {
         "name": "opentelemetry-ecosystem-explorer",
-        "n": 40
+        "n": 41
       },
       {
         "name": "opentelemetry-collector-contrib",
@@ -40,20 +40,20 @@
         "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1647"
       },
       {
+        "date": "2026-12-21",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1591,
+        "title": "feat(python): show display names in the LegacyApp catalogue",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1591"
+      },
+      {
         "date": "2026-12-19",
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1631,
         "title": "fix(v1): set page titles on Collector list, detail and diff pages",
         "status": "merged",
         "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1631"
-      },
-      {
-        "date": "2026-12-15",
-        "repo": "opentelemetry-ecosystem-explorer",
-        "number": 1591,
-        "title": "feat(python): show display names in the LegacyApp catalogue",
-        "status": "open",
-        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1591"
       },
       {
         "date": "2026-12-14",
