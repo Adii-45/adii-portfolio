@@ -1,13 +1,13 @@
 {
-  "merged": 82,
+  "merged": 83,
   "repositories": 23,
   "otel": {
-    "merged": 50,
+    "merged": 51,
     "issues": 19,
     "repos": [
       {
         "name": "opentelemetry-ecosystem-explorer",
-        "n": 41
+        "n": 42
       },
       {
         "name": "opentelemetry-collector-contrib",
@@ -31,6 +31,14 @@
       }
     ],
     "prs": [
+      {
+        "date": "2026-12-22",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1653,
+        "title": "feat(python): show display names in the V1 catalogue",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1653"
+      },
       {
         "date": "2026-12-21",
         "repo": "opentelemetry-ecosystem-explorer",
