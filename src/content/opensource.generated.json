@@ -3,7 +3,7 @@
   "repositories": 23,
   "otel": {
     "merged": 51,
-    "issues": 19,
+    "issues": 20,
     "repos": [
       {
         "name": "opentelemetry-ecosystem-explorer",
