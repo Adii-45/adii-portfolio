@@ -32,6 +32,14 @@
     ],
     "prs": [
       {
+        "date": "2026-12-25",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1677,
+        "title": "feat(python): add Python packages to the global search",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1677"
+      },
+      {
         "date": "2026-12-22",
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1653,
