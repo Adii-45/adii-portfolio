@@ -32,6 +32,14 @@
     ],
     "prs": [
       {
+        "date": "2026-12-26",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1679,
+        "title": "feat(v1): show per-signal stability on collector detail page",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1679"
+      },
+      {
         "date": "2026-12-25",
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1677,
