@@ -1,13 +1,13 @@
 {
-  "merged": 83,
+  "merged": 84,
   "repositories": 23,
   "otel": {
-    "merged": 51,
+    "merged": 52,
     "issues": 20,
     "repos": [
       {
         "name": "opentelemetry-ecosystem-explorer",
-        "n": 42
+        "n": 43
       },
       {
         "name": "opentelemetry-collector-contrib",
@@ -32,20 +32,20 @@
     ],
     "prs": [
       {
+        "date": "2026-12-27",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1677,
+        "title": "feat(python): add Python packages to the global search",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1677"
+      },
+      {
         "date": "2026-12-26",
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1679,
         "title": "feat(v1): show per-signal stability on collector detail page",
         "status": "open",
         "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1679"
-      },
-      {
-        "date": "2026-12-25",
-        "repo": "opentelemetry-ecosystem-explorer",
-        "number": 1677,
-        "title": "feat(python): add Python packages to the global search",
-        "status": "open",
-        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1677"
       },
       {
         "date": "2026-12-22",
