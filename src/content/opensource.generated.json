@@ -32,6 +32,14 @@
     ],
     "prs": [
       {
+        "date": "2026-12-30",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1712,
+        "title": "feat(python): add instrumented library names to the Python index",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1712"
+      },
+      {
         "date": "2026-12-27",
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1677,
