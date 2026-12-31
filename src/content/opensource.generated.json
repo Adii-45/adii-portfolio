@@ -1,13 +1,13 @@
 {
-  "merged": 84,
+  "merged": 86,
   "repositories": 23,
   "otel": {
-    "merged": 52,
+    "merged": 54,
     "issues": 20,
     "repos": [
       {
         "name": "opentelemetry-ecosystem-explorer",
-        "n": 43
+        "n": 45
       },
       {
         "name": "opentelemetry-collector-contrib",
@@ -36,8 +36,16 @@
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1712,
         "title": "feat(python): add instrumented library names to the Python index",
-        "status": "open",
+        "status": "merged",
         "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1712"
+      },
+      {
+        "date": "2026-12-30",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1647,
+        "title": "feat(v1): show distribution availability on collector detail page",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1647"
       },
       {
         "date": "2026-12-27",
@@ -62,14 +70,6 @@
         "title": "feat(python): show display names in the V1 catalogue",
         "status": "merged",
         "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1653"
-      },
-      {
-        "date": "2026-12-21",
-        "repo": "opentelemetry-ecosystem-explorer",
-        "number": 1647,
-        "title": "feat(v1): show distribution availability on collector detail page",
-        "status": "open",
-        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1647"
       },
       {
         "date": "2026-12-21",
