@@ -1,13 +1,13 @@
 {
-  "merged": 86,
+  "merged": 87,
   "repositories": 23,
   "otel": {
-    "merged": 54,
+    "merged": 55,
     "issues": 20,
     "repos": [
       {
         "name": "opentelemetry-ecosystem-explorer",
-        "n": 45
+        "n": 46
       },
       {
         "name": "opentelemetry-collector-contrib",
@@ -32,6 +32,54 @@
     ],
     "prs": [
       {
+        "date": "2027-01-02",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1836,
+        "title": "feat(v1): add PyPI link and npm install command to package pages",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1836"
+      },
+      {
+        "date": "2027-01-01",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1826,
+        "title": "feat(v1): show feature gates on collector detail page",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1826"
+      },
+      {
+        "date": "2027-01-01",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1825,
+        "title": "feat(v1): show internal telemetry with release comparison on collector detail page",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1825"
+      },
+      {
+        "date": "2027-01-01",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1823,
+        "title": "feat(v1): show emitted metrics with type and unit on collector detail page",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1823"
+      },
+      {
+        "date": "2027-01-01",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1821,
+        "title": "feat(python): add a library search and filter to the LegacyApp catalogue",
+        "status": "open",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1821"
+      },
+      {
+        "date": "2027-01-01",
+        "repo": "opentelemetry-ecosystem-explorer",
+        "number": 1679,
+        "title": "feat(v1): show per-signal stability on collector detail page",
+        "status": "merged",
+        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1679"
+      },
+      {
         "date": "2026-12-30",
         "repo": "opentelemetry-ecosystem-explorer",
         "number": 1712,
@@ -54,14 +102,6 @@
         "title": "feat(python): add Python packages to the global search",
         "status": "merged",
         "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1677"
-      },
-      {
-        "date": "2026-12-26",
-        "repo": "opentelemetry-ecosystem-explorer",
-        "number": 1679,
-        "title": "feat(v1): show per-signal stability on collector detail page",
-        "status": "open",
-        "url": "https://github.com/open-telemetry/opentelemetry-ecosystem-explorer/pull/1679"
       },
       {
         "date": "2026-12-22",
